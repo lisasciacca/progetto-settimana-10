@@ -1,0 +1,24 @@
+/* Loader: sole con i raggi che girano lentamente */
+.loader-rays {
+  stroke: oklch(0.77 0.16 70);
+  transform-origin: 50px 50px;
+  animation: loader-spin 6s linear infinite;
+}
+
+.loader-disc {
+  fill: oklch(0.87 0.12 82);
+  stroke: oklch(0.77 0.16 70);
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Chi preferisce meno movimento vede il sole fermo */
+@media (prefers-reduced-motion: reduce) {
+  .loader-rays {
+    animation: none;
+  }
+}
