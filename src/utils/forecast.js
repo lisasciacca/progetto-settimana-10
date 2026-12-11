@@ -5,13 +5,13 @@ const SLOTS_PER_DAY = 8
 const MIDDAY_HOUR = 12
 
 // Data e ora locali della città a partire dal timestamp in secondi
-function getCityDate(dt, timezone) {
-  return new Date((dt + timezone) * 1000)
+function getCityDate(dataTime, timezoneOffset) {
+  return new Date((dataTime + timezoneOffset) * 1000)
 }
 
 // Chiave del giorno nel formato AAAA-MM-GG, nell'ora della città
-function getDayKey(dt, timezone) {
-  return getCityDate(dt, timezone).toISOString().slice(0, 10)
+function getDayKey(dataTime, timezoneOffset) {
+  return getCityDate(dataTime, timezoneOffset).toISOString().slice(0, 10)
 }
 
 // Per l'icona di un giorno usa sempre la versione diurna (es. "04n" diventa "04d")
@@ -20,58 +20,58 @@ function toDayIcon(icon) {
 }
 
 // Raggruppa gli slot per giorno. Restituisce un array con, per ogni giorno:
-// { date, dt, tempMin, tempMax, icon, description, pop, slotsCount }
+// { date, dataTime, tempMin, tempMax, icon, description, rainProbability, slotsCount }
 export function groupForecastByDay(forecast) {
-  const timezone = forecast.city.timezone
-  const groups = new Map()
+  const timezoneOffset = forecast.city.timezone
+  const slotsByDay = new Map()
 
   forecast.list.forEach((slot) => {
-    const key = getDayKey(slot.dt, timezone)
+    const dayKey = getDayKey(slot.dt, timezoneOffset)
 
-    if (!groups.has(key)) {
-      groups.set(key, [])
+    if (!slotsByDay.has(dayKey)) {
+      slotsByDay.set(dayKey, [])
     }
 
-    groups.get(key).push(slot)
+    slotsByDay.get(dayKey).push(slot)
   })
 
-  return Array.from(groups, ([date, slots]) => {
+  return Array.from(slotsByDay, ([date, slots]) => {
     // Lo slot più vicino a mezzogiorno rappresenta la giornata (icona e descrizione)
-    const midday = slots.reduce((best, slot) => {
-      const bestDistance = Math.abs(getCityDate(best.dt, timezone).getUTCHours() - MIDDAY_HOUR)
-      const distance = Math.abs(getCityDate(slot.dt, timezone).getUTCHours() - MIDDAY_HOUR)
-      return distance < bestDistance ? slot : best
+    const middaySlot = slots.reduce((closestSlot, candidateSlot) => {
+      const closestDistance = Math.abs(getCityDate(closestSlot.dt, timezoneOffset).getUTCHours() - MIDDAY_HOUR)
+      const candidateDistance = Math.abs(getCityDate(candidateSlot.dt, timezoneOffset).getUTCHours() - MIDDAY_HOUR)
+      return candidateDistance < closestDistance ? candidateSlot : closestSlot
     })
 
     return {
       date,
-      dt: midday.dt,
+      dataTime: middaySlot.dt,
       tempMin: Math.min(...slots.map((slot) => slot.main.temp_min)),
       tempMax: Math.max(...slots.map((slot) => slot.main.temp_max)),
-      icon: toDayIcon(midday.weather[0].icon),
-      description: midday.weather[0].description,
-      pop: Math.max(...slots.map((slot) => slot.pop ?? 0)),
+      icon: toDayIcon(middaySlot.weather[0].icon),
+      description: middaySlot.weather[0].description,
+      rainProbability: Math.max(...slots.map((slot) => slot.pop ?? 0)),
       slotsCount: slots.length,
     }
   })
 }
 
 // I prossimi giorni completi (8 slot): il primo e l'ultimo giorno della risposta di solito sono parziali
-export function getNextDays(forecast, count = 4) {
+export function getNextDays(forecast, daysCount = 4) {
   return groupForecastByDay(forecast)
     .filter((day) => day.slotsCount === SLOTS_PER_DAY)
-    .slice(0, count)
+    .slice(0, daysCount)
 }
 
-// Gli slot per il grafico orario: { dt, hour, temp, icon, pop }
-export function getHourlySlots(forecast, count = 8) {
-  const timezone = forecast.city.timezone
+// Gli slot per il grafico orario: { dataTime, hour, temperature, icon, rainProbability }
+export function getHourlySlots(forecast, slotsCount = 8) {
+  const timezoneOffset = forecast.city.timezone
 
-  return forecast.list.slice(0, count).map((slot) => ({
-    dt: slot.dt,
-    hour: getCityDate(slot.dt, timezone).getUTCHours(),
-    temp: slot.main.temp,
+  return forecast.list.slice(0, slotsCount).map((slot) => ({
+    dataTime: slot.dt,
+    hour: getCityDate(slot.dt, timezoneOffset).getUTCHours(),
+    temperature: slot.main.temp,
     icon: slot.weather[0].icon,
-    pop: slot.pop ?? 0,
+    rainProbability: slot.pop ?? 0,
   }))
 }
