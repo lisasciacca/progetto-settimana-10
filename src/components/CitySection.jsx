@@ -1,5 +1,7 @@
 // Stile della sezione (sfondo di riserva e velo scuro)
 import './CitySection.css'
+// L'orologio con ora e data
+import Clock from './Clock.jsx'
 
 // Sezione in alto della pagina: foto della città con nome e paese in basso a sinistra.
 // city = "città" (nome e paese), cityPhoto = "foto della città" (vale null se non c'è)
@@ -19,6 +21,11 @@ function CitySection({ city, cityPhoto }) {
       )}
       {/* Velo scuro trasparente sopra la foto, per far leggere il testo */}
       <div className="city-section-veil position-absolute top-0 start-0 w-100 h-100"></div>
+
+      {/* Orologio, in alto a destra */}
+      <div className="position-absolute top-0 end-0 m-3">
+        <Clock />
+      </div>
 
       {/* Nome della città e paese (es. "Roma, IT"), in basso a sinistra */}
       <h1 className="position-relative m-0">
