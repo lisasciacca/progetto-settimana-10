@@ -84,11 +84,12 @@ function HourlyChart({ hourly }) {
   }
 
   // role="img" e aria-label = descrizione del grafico per chi usa lo screen reader (che non può leggere il disegno)
-  // Il contenitore ha un'altezza fissa (300px) perché il grafico la usa per disegnarsi
+  // Il contenitore ha un'altezza fissa (300px) perché il grafico la usa per disegnarsi;
+  // bg-white = sfondo bianco, p-2 = spazio interno: così le scritte del grafico si leggono su qualsiasi sfondo
   return (
     <section className="px-4 pb-4">
       <h2 className="h4">Prossime ore</h2>
-      <div style={{ height: '300px' }}>
+      <div className="bg-white rounded p-2" style={{ height: '300px' }}>
         <Chart
           type="bar"
           data={data}
