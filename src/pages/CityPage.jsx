@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import useWeather from '../hooks/useWeather.js'
 import Loader from '../fixedComponents/Loader.jsx'
 import ErrorMessage from '../fixedComponents/ErrorMessage.jsx'
+import CitySection from '../components/CitySection.jsx'
 import { ottieniFasceOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
 
 // Pagina di dettaglio della città. Versione provvisoria: quando i dati sono pronti li mostra grezzi, senza grafica.
@@ -53,8 +54,14 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
     cityPhoto: weatherData.cityPhoto,
   }
 
+  // CitySection = "sezione città" (foto, nome e paese); sotto, provvisoriamente, i dati grezzi:
   // <pre> mostra il testo così com'è; JSON.stringify trasforma l'oggetto in testo leggibile
-  return <pre>{JSON.stringify(summary, null, 2)}</pre>
+  return (
+    <>
+      <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto} />
+      <pre>{JSON.stringify(summary, null, 2)}</pre>
+    </>
+  )
 }
 
 export default CityPage
