@@ -1,4 +1,8 @@
 /* Sfondo d'errore: foto satellitare con un velo scuro per far leggere il testo */
+
+/* min-height = altezza minima: tutto lo schermo (100vh).
+   background = sfondo: prima il velo scuro (linear-gradient con colore semitrasparente),
+   sotto la foto (url), centrata e che copre tutto (cover), senza ripetersi (no-repeat) */
 .error-message {
   min-height: 100vh;
   background:
