@@ -1,23 +1,28 @@
-// useParams = "usa i parametri": legge dall'indirizzo la parte variabile (il nome della città)
+import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-// L'hook che carica tutti i dati meteo di una città
 import useWeather from '../hooks/useWeather.js'
-// L'indicatore di caricamento (il sole che gira)
 import Loader from '../fixedComponents/Loader.jsx'
-// Il messaggio d'errore a tutta pagina
 import ErrorMessage from '../fixedComponents/ErrorMessage.jsx'
-// Le funzioni che preparano i dati delle previsioni
 import { ottieniFasceOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
 
 // Pagina di dettaglio della città. Versione provvisoria: quando i dati sono pronti li mostra grezzi, senza grafica.
 // defaultCity = "città predefinita": si usa sulla pagina iniziale, dove l'indirizzo non ha il nome
-function CityPage({ defaultCity }) {
+// aggiungiRicerca = la funzione che salva la città tra le ricerche recenti
+function CityPage({ defaultCity, aggiungiRicerca }) {
   // nome = la parte variabile dell'indirizzo /citta/:nome (es. "Milano")
   const { nome } = useParams()
-  // cityName = "nome della città": quello dell'indirizzo, oppure quella predefinita se manca
+  // cityName =  quello dell'indirizzo, oppure quella predefinita se manca
   const cityName = nome ?? defaultCity
   // status = "stato" del caricamento, weatherData = "dati meteo" (valgono null finché non arrivano)
   const { status, weatherData } = useWeather(cityName)
+
+  // useEffect = "usa effetto": quando il caricamento è riuscito ('success') salva la città tra le ricerche recenti.
+  // Le città inesistenti non arrivano mai qui, quindi non vengono salvate
+  useEffect(() => {
+    if (status === 'success') {
+      aggiungiRicerca(weatherData.city.name)
+    }
+  }, [status, weatherData, aggiungiRicerca])
 
   // 'loading' = "in caricamento": mostra il sole che gira
   if (status === 'loading') {
@@ -36,9 +41,7 @@ function CityPage({ defaultCity }) {
 
   // summary = "riepilogo": raccoglie in un solo oggetto i dati da mostrare
   const summary = {
-    // city = "città"
     city: weatherData.city,
-    // currentWeather = "meteo attuale"
     currentWeather: weatherData.currentWeather,
     // nextDays = "prossimi giorni": i 4 giorni completi
     nextDays: ottieniProssimiGiorni(weatherData.previsioniApi),
