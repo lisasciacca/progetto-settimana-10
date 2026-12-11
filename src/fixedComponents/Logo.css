@@ -1,0 +1,50 @@
+/* Logo di Skyline: effetto vetro texturizzato, sfumatura crema -> azzurro */
+.logo {
+  --logo-from: ivory;
+  --logo-to: oklch(0.74 0.13 238);
+
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.logo-pattern {
+  display: block;
+  width: 250px;
+  aspect-ratio: 1 / 1;
+
+  position: relative;
+  background: linear-gradient(45deg in oklab, var(--logo-from) 20%, var(--logo-to) 90%) no-repeat center / 100% auto;
+
+  border-radius: 12px;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+.logo-pattern::before,
+.logo-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  mask: conic-gradient(var(--color1) 25%, var(--color2) 25% 50%, var(--color1) 50% 75%, var(--color2) 75%) repeat 0 0 / 50px 50px;
+  filter: var(--filter);
+}
+
+.logo-pattern::before {
+  --color1: transparent;
+  --color2: white;
+  --filter: url(#noise-v);
+}
+
+.logo-pattern::after {
+  --color1: white;
+  --color2: transparent;
+  --filter: url(#noise-h);
+}
