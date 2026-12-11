@@ -16,8 +16,9 @@ function WeatherSection({ currentWeather }) {
   // gap = spazio tra gli elementi; p-4 = spazio interno
   return (
     <section className="d-flex align-items-center gap-3 p-4">
-      {/* Immagine pronta di OpenWeatherMap; @2x = versione grande; alt = descrizione per chi non vede l'immagine */}
-      <img src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt={description} width="100" height="100" />
+      {/* Immagine pronta di OpenWeatherMap; @2x = versione grande; alt="" = vuoto, perché la descrizione
+          è già scritta qui accanto e lo screen reader non deve leggerla due volte */}
+      <img src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt="" width="100" height="100" />
       <div>
         {/* Temperatura attuale in grande */}
         <p className="display-3 fw-semibold m-0">{temperatura}°</p>

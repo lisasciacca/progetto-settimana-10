@@ -11,9 +11,9 @@ import SearchBar from './SearchBar.jsx'
 // ricercheRecenti = l'elenco delle ultime città cercate, arriva da App
 function Header({ ricercheRecenti }) {
   // header = intestazione; d-flex mette gli elementi in riga, align-items-center li allinea in verticale;
-  // px/py = spazio interno
+  // flex-wrap = su schermi stretti gli elementi vanno a capo invece di uscire dallo schermo; px/py = spazio interno
   return (
-    <header className="d-flex align-items-center gap-3 px-3 py-2">
+    <header className="d-flex flex-wrap align-items-center gap-3 px-3 py-2">
       {/* Logo e scritta formano un collegamento alla pagina iniziale ("/") */}
       <Link to="/" className="d-flex align-items-center gap-2 text-decoration-none text-dark">
         <Logo size={40} />
