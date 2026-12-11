@@ -1,0 +1,35 @@
+// Sezione del meteo di adesso: temperatura, icona, descrizione, minima, massima e percepita.
+// currentWeather = "meteo attuale": la risposta di OpenWeatherMap per il momento presente
+function WeatherSection({ currentWeather }) {
+  // main = i valori principali (le temperature); weather[0] = la descrizione del tempo (la prima dell'elenco)
+  const { main, weather } = currentWeather
+  // icon = "icona": il codice dell'immagine (es. "01d" = sole di giorno); description = "descrizione" (es. "cielo sereno")
+  const { icon, description } = weather[0]
+
+  // Math.round = "arrotonda": 12.4 diventa 12, 12.6 diventa 13
+  const temperatura = Math.round(main.temp)
+  const temperaturaMinima = Math.round(main.temp_min)
+  const temperaturaMassima = Math.round(main.temp_max)
+  const temperaturaPercepita = Math.round(main.feels_like)
+
+  // section = sezione; d-flex align-items-center = icona e testi in riga, allineati in verticale;
+  // gap = spazio tra gli elementi; p-4 = spazio interno
+  return (
+    <section className="d-flex align-items-center gap-3 p-4">
+      {/* Immagine pronta di OpenWeatherMap; @2x = versione grande; alt = descrizione per chi non vede l'immagine */}
+      <img src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt={description} width="100" height="100" />
+      <div>
+        {/* Temperatura attuale in grande */}
+        <p className="display-3 fw-semibold m-0">{temperatura}°</p>
+        {/* Descrizione del tempo */}
+        <p className="fs-5 m-0">{description}</p>
+        {/* Minima, massima e percepita di oggi */}
+        <p className="m-0">
+          Min {temperaturaMinima}° · Max {temperaturaMassima}° · Percepita {temperaturaPercepita}°
+        </p>
+      </div>
+    </section>
+  )
+}
+
+export default WeatherSection
