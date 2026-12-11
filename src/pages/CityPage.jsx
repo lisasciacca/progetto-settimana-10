@@ -6,6 +6,7 @@ import ErrorMessage from '../fixedComponents/ErrorMessage.jsx'
 import CitySection from '../components/CitySection.jsx'
 import WeatherSection from '../components/WeatherSection.jsx'
 import DetailsList from '../components/DetailsList.jsx'
+import Forecast from '../components/Forecast.jsx'
 import { ottieniFasceOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
 
 // Pagina di dettaglio della città. Versione provvisoria: quando i dati sono pronti li mostra grezzi, senza grafica.
@@ -56,13 +57,14 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
     cityPhoto: weatherData.cityPhoto,
   }
 
-  // CitySection = "sezione città" (foto, nome e paese), WeatherSection = "sezione meteo" (meteo di adesso), DetailsList = "elenco dei dettagli"; sotto, provvisoriamente, i dati grezzi:
+  // CitySection = "sezione città" (foto, nome e paese), WeatherSection = "sezione meteo" (meteo di adesso), DetailsList = "elenco dei dettagli", Forecast = "previsioni" dei prossimi giorni; sotto, provvisoriamente, i dati grezzi:
   // <pre> mostra il testo così com'è; JSON.stringify trasforma l'oggetto in testo leggibile
   return (
     <>
       <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto} />
       <WeatherSection currentWeather={weatherData.currentWeather} />
       <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={summary.airQualityIndex} />
+      <Forecast nextDays={summary.nextDays} />
       <pre>{JSON.stringify(summary, null, 2)}</pre>
     </>
   )
