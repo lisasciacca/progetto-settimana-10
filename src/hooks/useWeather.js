@@ -1,21 +1,17 @@
-// useEffect = "usa effetto": esegue del codice quando la pagina si apre o cambia qualcosa
-// useState = "usa stato": tiene in memoria un valore che, quando cambia, aggiorna la pagina
 import { useEffect, useState } from 'react'
-// Le funzioni che chiamano le API
 import { getAirQuality, getCityPhoto, ottieniCoordinate, getCurrentWeather, ottieniPrevisioni } from '../services/api.js'
 
 // Carica tutti i dati di una città. Restituisce { status, weatherData } (stato e dati meteo).
 // status può essere: 'loading' (caricamento in corso), 'success' (dati pronti), 'notfound' (la città non esiste)
 // oppure 'error' (errore di rete o dell'API). weatherData contiene { city, currentWeather, previsioniApi, airQuality, cityPhoto }
 // quando status è 'success', altrimenti è null.
-// cityName = "nome della città"
 function useWeather(cityName) {
   // weatherState = "stato del meteo"; setWeatherState è la funzione che lo cambia.
   // Salva anche il nome della città a cui si riferisce: se è diverso da quello richiesto ora,
   // i dati sono vecchi e stiamo ancora caricando la nuova città
   const [weatherState, setWeatherState] = useState({ cityName: null, status: 'loading', weatherData: null })
 
-  // Questo codice parte quando cityName cambia (le parentesi quadre in fondo)
+  // Questo codice parte quando cityName cambia
   useEffect(() => {
     // isOutdated = "è obsoleta": diventa true quando la città cambia,
     // serve a ignorare le risposte di una ricerca ormai vecchia
@@ -37,7 +33,6 @@ function useWeather(cityName) {
         // Meteo attuale e previsioni sono indispensabili: se falliscono si va in errore.
         // Qualità dell'aria e foto sono facoltative: se falliscono valgono null e la pagina funziona lo stesso.
         // Promise.all = "tutte le promesse": fa le 4 richieste insieme e aspetta che finiscano tutte.
-        // latitude = latitudine, longitude = longitudine
         const [currentWeather, previsioniApi, airQuality, cityPhoto] = await Promise.all([
           getCurrentWeather(city.latitude, city.longitude),
           ottieniPrevisioni(city.latitude, city.longitude),
@@ -53,7 +48,6 @@ function useWeather(cityName) {
             weatherData: { city, currentWeather, previsioniApi, airQuality, cityPhoto },
           })
         }
-        // catch = "cattura": qui arriva se una richiesta indispensabile è fallita
       } catch {
         if (!isOutdated) setWeatherState({ cityName, status: 'error', weatherData: null })
       }

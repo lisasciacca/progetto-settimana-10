@@ -1,25 +1,19 @@
 // Funzioni per chiamare le API di OpenWeatherMap (meteo) e di Pixabay (foto della città).
-// API = servizio su internet a cui chiedere dei dati. Le chiavi (key) si leggono dal file .env
 
-// KEY = "chiave": la password personale per usare l'API
 const OPENWEATHER_KEY = import.meta.env.VITE_OWM_KEY
 const PIXABAY_KEY = import.meta.env.VITE_PIXABAY_KEY
 
-// URL = indirizzo base del servizio meteo
 const OPENWEATHER_URL = 'https://api.openweathermap.org'
 
 // Fa la richiesta all'indirizzo dato e restituisce la risposta già convertita da JSON.
 // Se il server risponde con un errore (response.ok è false) lancia un errore
 async function fetchJson(url) {
-  // fetch = "vai a prendere": invia la richiesta (await = aspetta la risposta)
   const response = await fetch(url)
 
-  // ok = "va bene": è false se il server ha risposto con un errore
   if (!response.ok) {
     throw new Error(`Errore ${response.status} durante la richiesta`)
   }
 
-  // Trasforma la risposta in dati che il codice può usare
   return response.json()
 }
 
@@ -44,10 +38,8 @@ export async function ottieniCoordinate(cityName) {
   return {
     // Usa il nome in italiano se c'è (es. "Roma"), altrimenti quello originale
     name: firstCity.local_names?.it ?? firstCity.name,
-    // latitude = latitudine, longitude = longitudine (lat e lon sono i nomi usati dall'API)
     latitude: firstCity.lat,
     longitude: firstCity.lon,
-    // country = "paese" (es. "IT")
     country: firstCity.country,
   }
 }
@@ -88,11 +80,9 @@ export async function getCityPhoto(cityName) {
     return null
   }
 
-  // firstPhoto = "prima foto"
   const firstPhoto = searchResults.hits[0]
 
   return {
-    // url = indirizzo della foto, author = autore, pageUrl = indirizzo della pagina della foto
     url: firstPhoto.largeImageURL,
     author: firstPhoto.user,
     pageUrl: firstPhoto.pageURL,

@@ -3,11 +3,10 @@
 
 // FASCE_PER_GIORNO: un giorno completo ha 8 fasce da 3 ore
 const FASCE_PER_GIORNO = 8
-// MIDDAY_HOUR = "ora di mezzogiorno": a 12:00 si avvicina la fascia scelta per rappresentare la giornata,
-// ne prendiamo icona e descrizione per le card dei prossimi giorni
+// MIDDAY_HOUR = "ora di mezzogiorno": a 12:00
 const MIDDAY_HOUR = 12
 
-// Restituisce la data e l'ora della città (get city date = "ottieni la data della città").
+// (get city date = "ottieni la data della città").
 // dataTime = "momento": secondi dal 1970 (il campo dt dell'API). timezoneOffset = "scostamento del fuso orario":
 // di quanti secondi la città è avanti rispetto a UTC. Lo scostamento è già sommato: l'ora si legge con i metodi UTC.
 function getCityDate(dataTime, timezoneOffset) {
@@ -26,12 +25,11 @@ function getDayKey(dataTime, timezoneOffset) {
 // dataTime è la fascia di mezzogiorno, rainProbability la probabilità di pioggia più alta del giorno (da 0 a 1)
 // e numeroFasce quante fasce ha il giorno (meno di 8 se il giorno è parziale)
 export function raggruppaPrevisioniPerGiorno(previsioniApi) {
-  // Lo scostamento del fuso orario della città, in secondi
   const timezoneOffset = previsioniApi.city.timezone
-  // Una Map = "mappa": un contenitore di coppie etichetta/valore. Qui: giorno → fasce di quel giorno
+  //  contenitore di coppie etichetta/valore. giorno → fasce di quel giorno
   const fascePerGiorno = new Map()
 
-  // Per ogni fascia delle previsioni (list = "elenco"):
+  // Per ogni fascia delle previsioni
   previsioniApi.list.forEach((fascia) => {
     // dayKey = "chiave del giorno": il giorno della fascia, per esempio "2026-12-11"
     const dayKey = getDayKey(fascia.dt, timezoneOffset)
@@ -48,7 +46,7 @@ export function raggruppaPrevisioniPerGiorno(previsioniApi) {
   // Trasforma la Map in un array: per ogni giorno (date) e le sue fasce, costruisce il riepilogo
   return Array.from(fascePerGiorno, ([date, fasce]) => {
     // Tra le fasce del giorno sceglie quella più vicina alle 12:00: ne prendiamo icona e descrizione.
-    // reduce = "riduci": confronta le fasce a due a due e tiene la migliore
+    // confronta le fasce a due a due e tiene la migliore
     const fasciaDiMezzogiorno = fasce.reduce((fasciaPiuVicina, fasciaCandidata) => {
       // closestDistance = "distanza della più vicina": di quante ore è lontana da mezzogiorno
       const closestDistance = Math.abs(getCityDate(fasciaPiuVicina.dt, timezoneOffset).getUTCHours() - MIDDAY_HOUR)
@@ -59,9 +57,7 @@ export function raggruppaPrevisioniPerGiorno(previsioniApi) {
     })
 
     return {
-      // date = il giorno
       date,
-      // dataTime = il momento della fascia di mezzogiorno
       dataTime: fasciaDiMezzogiorno.dt,
       // tempMin / tempMax = temperatura minima / massima: la più bassa / più alta tra tutte le fasce del giorno
       tempMin: Math.min(...fasce.map((fascia) => fascia.main.temp_min)),
@@ -81,9 +77,9 @@ export function raggruppaPrevisioniPerGiorno(previsioniApi) {
 // Il primo giorno (oggi) e l'ultimo della risposta sono quasi sempre parziali, quindi vengono scartati
 export function ottieniProssimiGiorni(previsioniApi, daysCount = 4) {
   return raggruppaPrevisioniPerGiorno(previsioniApi)
-    // filter = "filtra": tiene solo i giorni con tutte le 8 fasce
+    // filter = tiene solo i giorni con tutte le 8 fasce
     .filter((day) => day.numeroFasce === FASCE_PER_GIORNO)
-    // slice = "fetta": prende solo i primi daysCount giorni
+    // slice = prende solo i primi giorni di daysCount scartando l'eccesso (4)
     .slice(0, daysCount)
 }
 
@@ -96,11 +92,9 @@ export function ottieniFasceOrarie(previsioniApi, numeroFasce = 8) {
   return previsioniApi.list.slice(0, numeroFasce).map((fascia) => ({
     // dataTime = il momento della fascia
     dataTime: fascia.dt,
-    // hour = "ora": l'ora della città (es. 19)
+    // l'ora della città
     hour: getCityDate(fascia.dt, timezoneOffset).getUTCHours(),
-    // temperature = temperatura
     temperature: fascia.main.temp,
-    // icon = icona del tempo
     icon: fascia.weather[0].icon,
     // rainProbability = probabilità di pioggia (da 0 a 1)
     rainProbability: fascia.pop ?? 0,
