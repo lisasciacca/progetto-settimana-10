@@ -37,7 +37,7 @@ function useWeather(cityName) {
           getCurrentWeather(city.latitude, city.longitude),
           ottieniPrevisioni(city.latitude, city.longitude),
           getAirQuality(city.latitude, city.longitude).catch(() => null),
-          getCityPhoto(city.name).catch(() => null),
+          getCityPhoto(city.name, city.country).catch(() => null),
         ])
 
         // Se la città non è cambiata nel frattempo, salva i dati con stato 'success' (successo)

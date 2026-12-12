@@ -65,26 +65,52 @@ export function getAirQuality(latitude, longitude) {
   )
 }
 
-// Cerca su Pixabay una foto della città (city photo). Restituisce la prima trovata come
-// { url, author, pageUrl } (pageUrl serve per citare l'autore) oppure null se non ce ne sono
-export async function getCityPhoto(cityName) {
-  // encodedSearchText = "testo di ricerca codificato": per esempio "Roma city"
-  const encodedSearchText = encodeURIComponent(`${cityName} city`)
-  // searchResults = "risultati della ricerca"
+// Cerca su Pixabay le foto per un testo e restituisce l'elenco dei risultati (hits = "risultati trovati", fino a 20).
+// searchText = "testo di ricerca"
+async function cercaFotoPixabay(searchText) {
+  // encodedSearchText = "testo di ricerca codificato": per esempio "Roma Italy"
+  const encodedSearchText = encodeURIComponent(searchText)
   const searchResults = await fetchJson(
-    `https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodedSearchText}&image_type=photo&orientation=horizontal&per_page=5&safesearch=true`,
+    `https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodedSearchText}&image_type=photo&orientation=horizontal&per_page=20&safesearch=true`,
   )
 
-  // hits = "risultati trovati": se non ce ne sono, non c'è nessuna foto
-  if (searchResults.hits.length === 0) {
+  return searchResults.hits
+}
+
+// Rende un testo minuscolo e senza accenti, per confrontare i nomi (es. "Vinné" diventa "vinne").
+// normalize('NFD') separa le lettere dagli accenti, il replace toglie gli accenti
+function normalizzaTesto(testo) {
+  return testo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
+// Dal risultato di Pixabay costruisce la foto che usiamo: { url, author, pageUrl }
+// (pageUrl serve per citare l'autore)
+function creaFoto(risultato) {
+  return {
+    url: risultato.largeImageURL,
+    author: risultato.user,
+    pageUrl: risultato.pageURL,
+  }
+}
+
+// Cerca una foto della città (city photo). cityName = "nome della città", countryCode = "codice del paese" (es. "IT").
+// 1) cerca "città + paese" e prende la prima foto che ha il nome della città tra i tag;
+// 2) se non c'è, prende la prima foto del paese; 3) se non c'è niente, restituisce null (si vede la sfumatura azzurra)
+export async function getCityPhoto(cityName, countryCode) {
+  // Intl.DisplayNames = "nomi internazionali": trasforma il codice in nome del paese in inglese (es. "IT" diventa "Italy")
+  const countryName = new Intl.DisplayNames(['en'], { type: 'region' }).of(countryCode)
+
+  const cityPhotos = await cercaFotoPixabay(`${cityName} ${countryName}`)
+  // tags = "etichette" della foto, scritte da chi l'ha caricata (es. "amsterdam, canal, houses")
+  const rightPhoto = cityPhotos.find((photo) => normalizzaTesto(photo.tags).includes(normalizzaTesto(cityName)))
+  if (rightPhoto) {
+    return creaFoto(rightPhoto)
+  }
+
+  const countryPhotos = await cercaFotoPixabay(`${countryName} cityscape`)
+  if (countryPhotos.length === 0) {
     return null
   }
 
-  const firstPhoto = searchResults.hits[0]
-
-  return {
-    url: firstPhoto.largeImageURL,
-    author: firstPhoto.user,
-    pageUrl: firstPhoto.pageURL,
-  }
+  return creaFoto(countryPhotos[0])
 }
