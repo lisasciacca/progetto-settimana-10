@@ -18,13 +18,14 @@ function Header({ ricercheRecenti }) {
     <header className="header-glass position-relative w-100 z-3 py-2">
       <div className="contenuto-centrato d-flex flex-wrap align-items-center gap-3">
         {/* La scritta è un collegamento alla pagina iniziale ("/"): si vede SKYLINE in maiuscolo, lo stile del nome è nel file CSS */}
-        <Link to="/" className="text-decoration-none text-white">
+        <Link to="/" className="header-logo text-decoration-none text-white">
           <span className="header-nome text-uppercase">Skyline</span>
         </Link>
         {/* Pill e barra di ricerca insieme, a destra (stile in Header.css): se non c'è posto accanto al nome
-            vanno a capo come un unico blocco, sempre allineato a destra. Su mobile il contenitore "sparisce" e gli elementi si dispongono da soli */}
+            vanno a capo come un unico blocco, sempre allineato a destra. Su mobile il contenitore "sparisce":
+            il nome sta da solo in alto, sotto c'è la barra di ricerca e a destra della barra le pill */}
         <div className="header-destra">
-          {/* Le pill: su mobile vanno in una riga a parte, in fondo all'header */}
+          {/* Le pill: su mobile stanno a destra della barra di ricerca e vanno a capo se manca spazio */}
           <div className="header-pills">
             <RecentSearches ricercheRecenti={ricercheRecenti} />
           </div>

@@ -101,19 +101,21 @@
   margin-left: auto;
 }
 
-/* Su mobile (sotto i 768px) il contenitore non conta: pill e barra si dispongono direttamente nell'header.
-   Le pill vanno in una riga a parte, in fondo (dopo gli altri elementi) e a tutta larghezza; la barra di ricerca va a destra, sulla stessa riga del nome */
+/* Su mobile (sotto i 768px) il contenitore non conta: nome, barra e pill si dispongono direttamente nell'header.
+   Il nome occupa da solo la prima riga; sotto c'è la barra di ricerca e a destra della barra le pill, che si prendono
+   lo spazio rimasto (almeno 6rem) e vanno a capo; se non c'è nemmeno quello spazio vanno sotto la barra, a tutta larghezza */
 @media (max-width: 767.98px) {
   .header-destra {
     display: contents;
   }
 
-  .header-pills {
-    order: 1;
-    width: 100%;
+  .header-logo {
+    flex-basis: 100%;
   }
 
-  .ricerca-modulo {
-    margin-left: auto;
+  .header-pills {
+    order: 1;
+    flex: 1 1 6rem;
+    min-width: 0;
   }
 }
