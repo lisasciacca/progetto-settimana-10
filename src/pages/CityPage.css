@@ -17,5 +17,5 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: oklch(0.15 0.02 250 / 0.35);
+  background: oklch(0.15 0.02 250 / 0.5);
 }

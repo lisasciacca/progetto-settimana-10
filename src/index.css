@@ -26,3 +26,8 @@ body {
   backdrop-filter: blur(10px);
   color: white;
 }
+
+/* titolo con ombra scura: i titoli fuori dalle card stanno sulla foto e così si leggono anche su sfondi chiari */
+.titolo-con-ombra {
+  text-shadow: 0 1px 6px oklch(0 0 0 / 0.6);
+}

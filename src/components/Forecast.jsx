@@ -8,7 +8,7 @@ function Forecast({ nextDays }) {
   // dal tablet in su; g-3 = spazio tra le card
   return (
     <section className="contenuto-centrato">
-      <h2 className="h4">Prossimi giorni</h2>
+      <h2 className="h4 titolo-con-ombra">Prossimi giorni</h2>
       <div className="row row-cols-1 row-cols-md-4 g-3">
         {nextDays.map((day) => {
           // date = "AAAA-MM-GG" (es. "2026-12-13"). Si aggiunge T12:00:00Z (mezzogiorno UTC) così il giorno non cambia

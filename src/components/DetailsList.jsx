@@ -104,7 +104,7 @@ function DetailsList({ currentWeather, airQualityIndex }) {
   // px-4 py-2 = spazio interno; m-0 = senza margini
   return (
     <section className="contenuto-centrato">
-      <h2 className="h4">Dettagli</h2>
+      <h2 className="h4 titolo-con-ombra">Dettagli</h2>
       <ul className="details-list list-unstyled vetro rounded-4 px-4 py-2 m-0">
         <Riga icona="vento" etichetta="Vento" valore={`${ventoKmh} km/h da ${direzioneVento}`} />
         <Riga icona="umidita" etichetta="Umidità" valore={`${main.humidity}%`} />
