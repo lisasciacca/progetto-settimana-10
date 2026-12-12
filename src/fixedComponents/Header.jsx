@@ -18,9 +18,9 @@ function Header({ ricercheRecenti }) {
   return (
     <header className="header-glass position-absolute top-0 start-0 w-100 z-3 py-2">
       <div className="contenuto-centrato d-flex flex-wrap align-items-center gap-3">
-        {/* La scritta è un collegamento alla pagina iniziale ("/") */}
+        {/* La scritta è un collegamento alla pagina iniziale ("/"); text-uppercase = "testo maiuscolo": si vede SKYLINE, il nome è nel file CSS */}
         <Link to="/" className="text-decoration-none text-white">
-          <span className="fs-4 fw-semibold">Skyline</span>
+          <span className="header-nome text-uppercase">Skyline</span>
         </Link>
         {/* Le pill: ms-auto = "margine a sinistra automatico", le spinge a destra, accanto alla barra di ricerca */}
         <div className="ms-auto">
