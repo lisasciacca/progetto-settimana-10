@@ -10,10 +10,10 @@ function RecentSearches({ ricercheRecenti }) {
   }
 
   // Zona di navigazione con un nome letto dai lettori di schermo.
-  // Lista senza puntini, con le pill in riga che vanno a capo se manca spazio: allineate a destra
+  // Lista senza puntini, con le pill in riga che vanno a capo se manca spazio: allineate a sinistra su mobile e a destra da schermi medi in su
   return (
     <nav aria-label="Ricerche recenti">
-      <ul className="list-unstyled d-flex flex-wrap justify-content-end gap-2 mb-0">
+      <ul className="list-unstyled d-flex flex-wrap justify-content-start justify-content-md-end gap-2 mb-0">
         {/* Crea una pill per ogni città; la chiave è un'etichetta unica che serve a React */}
         {ricercheRecenti.map((nomeCitta) => (
           <li key={nomeCitta}>
