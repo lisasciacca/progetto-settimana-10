@@ -1,0 +1,9 @@
+/* Header di vetro: sfondo bianco trasparente e sfocatura di ciò che sta sotto (la foto) */
+
+/* background = sfondo, bianco al 35% (OKLCH); backdrop-filter: blur = "filtro dello sfondo: sfoca",
+   sfoca ciò che sta dietro all'header di 10 pixel. -webkit- è la versione per Safari */
+.header-glass {
+  background: oklch(1 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}

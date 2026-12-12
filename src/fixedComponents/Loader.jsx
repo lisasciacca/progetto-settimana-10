@@ -4,9 +4,10 @@ import './Loader.css'
 // Indicatore di caricamento (loader): un sole con i raggi che girano.
 // Il testo "Caricamento" è visibile solo per i lettori di schermo.
 function Loader() {
-  // div centrato in orizzontale e in verticale (classi di Bootstrap); role="status" = avvisa che sta caricando
+  // div centrato in orizzontale e in verticale (classi di Bootstrap); flex-grow-1 = "cresci": occupa tutto lo spazio,
+  // così il sole sta al centro della pagina e non sotto l'header; role="status" = avvisa che sta caricando
   return (
-    <div className="d-flex justify-content-center align-items-center py-5" role="status">
+    <div className="flex-grow-1 d-flex justify-content-center align-items-center" role="status">
       {/* svg = disegno fatto di linee e forme; aria-hidden = i lettori di schermo lo ignorano */}
       <svg className="loader-sun" width="100" height="100" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         {/* rays = "raggi": 8 linee attorno al centro, sono la parte che gira */}

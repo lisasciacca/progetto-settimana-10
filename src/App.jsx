@@ -16,14 +16,15 @@ function App() {
   // L'elenco sta qui in App perché serve a due componenti: la pagina lo riempie, l'intestazione lo mostra
   const { ricercheRecenti, aggiungiRicerca } = useRecentSearches()
 
-  // Il div occupa almeno tutta l'altezza dello schermo (min-vh-100) e mette le cose in colonna:
-  // sopra l'intestazione, sotto la pagina, che può allargarsi per riempire lo spazio rimasto.
+  // Il div occupa almeno tutta l'altezza dello schermo (min-vh-100) e mette le cose in colonna;
+  // position-relative = l'intestazione (che sta sopra la pagina, in alto) si posiziona rispetto a questo div.
+  // La pagina può allargarsi per riempire lo spazio.
   // Ogni Route collega un indirizzo (path) alla pagina da mostrare (element):
   // "/" = pagina iniziale, mostra la città predefinita
   // "/citta/:nome" = pagina di una città; ":nome" cambia in base alla città cercata
   // "*" = qualsiasi altro indirizzo: la pagina non esiste, mostra l'errore
   return (
-    <div className="d-flex flex-column min-vh-100">
+    <div className="position-relative d-flex flex-column min-vh-100">
       <Header ricercheRecenti={ricercheRecenti} />
       <Routes>
         <Route path="/" element={<CityPage defaultCity={DEFAULT_CITY} aggiungiRicerca={aggiungiRicerca} />} />

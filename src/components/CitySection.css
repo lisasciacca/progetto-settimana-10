@@ -2,11 +2,29 @@
 
 /* min-height = altezza minima; background = sfondo di riserva (sfumatura azzurra, colori OKLCH) */
 .city-section {
-  min-height: 40vh;
+  min-height: 46vh;
   background: linear-gradient(oklch(0.75 0.1 235), oklch(0.5 0.12 250));
 }
 
 /* Velo scuro: sfumatura trasparente, più scura in basso dove c'è il testo */
 .city-section-veil {
   background: linear-gradient(oklch(0.15 0.02 250 / 0.1), oklch(0.15 0.02 250 / 0.6));
+}
+
+/* Spazio in alto: la foto parte dal bordo della pagina e l'header ci sta sopra, quindi serve spazio per non coprire l'orologio.
+   Su schermi stretti l'header va su più righe ed è più alto, quindi lo spazio è maggiore */
+.city-section {
+  padding-top: 5rem;
+}
+
+/* line-height = altezza della riga: 1 toglie lo spazio vuoto sopra e sotto le lettere, così la distanza dal bordo in basso
+   è quella che si vede (1rem + lo spazio sotto le lettere) e non una più grande */
+.city-section h1 {
+  line-height: 1;
+}
+
+@media (max-width: 991.98px) {
+  .city-section {
+    padding-top: 8rem;
+  }
 }

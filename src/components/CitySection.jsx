@@ -3,14 +3,16 @@ import './CitySection.css'
 // L'orologio con ora e data
 import Clock from './Clock.jsx'
 
-// Sezione in alto della pagina: foto della città con nome e paese in basso a sinistra.
+// Sezione in alto della pagina: foto della città con nome e paese in basso a sinistra e l'orologio in basso a destra.
 // city = "città" (nome e paese), cityPhoto = "foto della città" (vale null se non c'è)
 function CitySection({ city, cityPhoto }) {
   // section = sezione; position-relative permette di posizionare foto, velo e testi uno sopra l'altro;
   // d-flex flex-column justify-content-end = elementi in colonna, spinti in basso; text-white = testo bianco
-  // px-4 pt-4 pb-5 = spazio interno, più grande in basso così il nome non finisce sotto il credito della foto
+  // px-4 pb-3 = spazio interno: 1.5rem a sinistra e a destra, 1rem in basso. In basso è meno perché sotto le lettere
+  // c'è già un po' di spazio vuoto (line-height nel file CSS): così il nome sembra alla stessa distanza dal lato sinistro e dal bordo in basso;
+  // lo spazio in alto è nel file CSS, perché l'header sta sopra la foto
   return (
-    <section className="city-section position-relative d-flex flex-column justify-content-end text-white px-4 pt-4 pb-5">
+    <section className="city-section position-relative d-flex flex-column justify-content-end text-white px-4 pb-3">
       {/* Se la foto esiste la mostriamo come sfondo: alt="" perché è solo decorativa;
           object-fit-cover = la foto riempie tutto lo spazio senza deformarsi */}
       {cityPhoto && (
@@ -23,28 +25,19 @@ function CitySection({ city, cityPhoto }) {
       {/* Velo scuro trasparente sopra la foto, per far leggere il testo */}
       <div className="city-section-veil position-absolute top-0 start-0 w-100 h-100"></div>
 
-      {/* Orologio, in alto a destra */}
-      <div className="position-absolute top-0 end-0 m-3">
-        <Clock />
+      {/* Riga in basso: nome della città a sinistra, orologio a destra. d-flex justify-content-between = uno a sinistra e uno a destra;
+          align-items-end = allineati in basso; flex-wrap = su schermi stretti l'orologio va sotto il nome;
+          position-relative = sta sopra foto e velo */}
+      <div className="position-relative d-flex flex-wrap justify-content-between align-items-end gap-3">
+        {/* Nome della città e paese (es. "Roma, IT") */}
+        <h1 className="m-0">
+          {city.name}, {city.country}
+        </h1>
+        {/* Orologio; ms-auto = "margine a sinistra automatico", lo tiene a destra anche quando va a capo */}
+        <div className="ms-auto">
+          <Clock />
+        </div>
       </div>
-
-      {/* Nome della città e paese (es. "Roma, IT"), in basso a sinistra */}
-      <h1 className="position-relative m-0">
-        {city.name}, {city.country}
-      </h1>
-
-      {/* Credito della foto (richiesto da Pixabay): in basso a destra, in piccolo */}
-      {cityPhoto && (
-        <p className="position-absolute bottom-0 end-0 m-2 small">
-          <a href={cityPhoto.pageUrl} className="text-white" target="_blank" rel="noreferrer">
-            Foto di {cityPhoto.author}
-          </a>{' '}
-          su{' '}
-          <a href="https://pixabay.com" className="text-white" target="_blank" rel="noreferrer">
-            Pixabay
-          </a>
-        </p>
-      )}
     </section>
   )
 }

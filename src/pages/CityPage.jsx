@@ -8,6 +8,7 @@ import WeatherSection from '../components/WeatherSection.jsx'
 import DetailsList from '../components/DetailsList.jsx'
 import Forecast from '../components/Forecast.jsx'
 import HourlyChart from '../components/HourlyChart.jsx'
+import Footer from '../components/Footer.jsx'
 import WeatherBackground from '../components/WeatherBackground.jsx'
 import { ottieniFasceOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
 
@@ -51,7 +52,7 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
   // WeatherBackground = "sfondo del meteo": avvolge tutto e sceglie lo sfondo dal codice dell'icona (es. "01d").
   // Dentro, in ordine: CitySection = "sezione città" (foto, nome e paese), WeatherSection = "sezione meteo" (meteo di adesso),
   // DetailsList = "elenco dei dettagli", Forecast = "previsioni" dei prossimi giorni (i 4 giorni completi),
-  // HourlyChart = "grafico orario" (le fasce da 3 ore)
+  // HourlyChart = "grafico orario" (le fasce da 3 ore), Footer = "piè di pagina" (credito della foto e nome)
   return (
     <WeatherBackground icon={weatherData.currentWeather.weather[0].icon}>
       <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto} />
@@ -59,6 +60,7 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
       <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
       <Forecast nextDays={ottieniProssimiGiorni(weatherData.previsioniApi)} />
       <HourlyChart hourly={ottieniFasceOrarie(weatherData.previsioniApi)} />
+      <Footer cityPhoto={weatherData.cityPhoto} />
     </WeatherBackground>
   )
 }
