@@ -1,0 +1,91 @@
+/* Parte bassa della pagina di dettaglio (dettagli, previsioni, grafico, footer): sfondo e testo cambiano con il tempo,
+   in tono con lo sfondo animato del meteo attuale. Colori in OKLCH. Il nome è city-page--TIPO-MOMENTO.
+   Variabili: --pagina-sfondo = sfondo, --pagina-testo = testo, --pagina-card = sfondo delle card, --pagina-linea = linee sottili */
+
+/* Il colore di sfondo e del testo vengono dalle variabili del tempo; le card di Bootstrap usano gli stessi colori
+   (--bs-card-bg = sfondo della card, --bs-card-color = testo, --bs-card-border-color = bordo) */
+.city-page {
+  background: var(--pagina-sfondo);
+  color: var(--pagina-testo);
+}
+.city-page .card {
+  --bs-card-bg: var(--pagina-card);
+  --bs-card-color: var(--pagina-testo);
+  --bs-card-border-color: var(--pagina-linea);
+}
+
+/* Di giorno: tinta chiara e testo scuro */
+.city-page--sereno-giorno {
+  --pagina-sfondo: oklch(0.94 0.03 240);
+  --pagina-testo: oklch(0.3 0.06 245);
+  --pagina-card: oklch(1 0 0);
+  --pagina-linea: oklch(0.3 0.06 245 / 0.2);
+}
+.city-page--nuvoloso-giorno {
+  --pagina-sfondo: oklch(0.93 0.01 250);
+  --pagina-testo: oklch(0.3 0.02 250);
+  --pagina-card: oklch(1 0 0);
+  --pagina-linea: oklch(0.3 0.02 250 / 0.2);
+}
+.city-page--pioggia-giorno {
+  --pagina-sfondo: oklch(0.91 0.02 245);
+  --pagina-testo: oklch(0.3 0.03 250);
+  --pagina-card: oklch(0.98 0.005 245);
+  --pagina-linea: oklch(0.3 0.03 250 / 0.2);
+}
+.city-page--temporale-giorno {
+  --pagina-sfondo: oklch(0.91 0.02 275);
+  --pagina-testo: oklch(0.28 0.04 270);
+  --pagina-card: oklch(0.98 0.005 275);
+  --pagina-linea: oklch(0.28 0.04 270 / 0.2);
+}
+.city-page--neve-giorno {
+  --pagina-sfondo: oklch(0.97 0.01 240);
+  --pagina-testo: oklch(0.3 0.03 245);
+  --pagina-card: oklch(1 0 0);
+  --pagina-linea: oklch(0.3 0.03 245 / 0.2);
+}
+.city-page--nebbia-giorno {
+  --pagina-sfondo: oklch(0.95 0.005 250);
+  --pagina-testo: oklch(0.3 0.01 250);
+  --pagina-card: oklch(1 0 0);
+  --pagina-linea: oklch(0.3 0.01 250 / 0.2);
+}
+
+/* Di notte: tinta scura dello stesso colore, testo chiaro, card un po' più chiare dello sfondo */
+.city-page--sereno-notte {
+  --pagina-sfondo: oklch(0.18 0.04 265);
+  --pagina-testo: oklch(0.97 0 0);
+  --pagina-card: oklch(0.26 0.05 262);
+  --pagina-linea: oklch(1 0 0 / 0.2);
+}
+.city-page--nuvoloso-notte {
+  --pagina-sfondo: oklch(0.2 0.015 260);
+  --pagina-testo: oklch(0.97 0 0);
+  --pagina-card: oklch(0.28 0.02 260);
+  --pagina-linea: oklch(1 0 0 / 0.2);
+}
+.city-page--pioggia-notte {
+  --pagina-sfondo: oklch(0.18 0.025 258);
+  --pagina-testo: oklch(0.97 0 0);
+  --pagina-card: oklch(0.26 0.03 255);
+  --pagina-linea: oklch(1 0 0 / 0.2);
+}
+.city-page--temporale-notte {
+  --pagina-sfondo: oklch(0.15 0.03 270);
+  --pagina-testo: oklch(0.97 0 0);
+  --pagina-card: oklch(0.23 0.04 268);
+  --pagina-linea: oklch(1 0 0 / 0.2);
+}
+.city-page--neve-notte {
+  --pagina-sfondo: oklch(0.24 0.035 248);
+  --pagina-testo: oklch(0.97 0 0);
+  --pagina-card: oklch(0.32 0.04 246);
+  --pagina-linea: oklch(1 0 0 / 0.2);
+}
+.city-page--nebbia-notte {
+  --pagina-sfondo: oklch(0.25 0.01 250);
+  --pagina-testo: oklch(0.97 0 0);
+  --pagina-card: oklch(0.33 0.012 250);
+  --pagina-linea: oklch(1 0 0 / 0.2);
+}

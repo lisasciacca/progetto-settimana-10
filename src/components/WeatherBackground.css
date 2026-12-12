@@ -1,241 +1,105 @@
-/* Sfondi del meteo: un colore per ogni tipo di tempo e momento (giorno / notte), colori in OKLCH.
-   Le animazioni usano solo CSS. Il nome è weather-background--TIPO-MOMENTO */
+/* Sfondi del meteo attuale: una sfumatura per ogni tipo di tempo e momento (giorno / notte), colori in OKLCH.
+   Il nome è weather-background--TIPO-MOMENTO. Ogni sfondo ha anche i colori delle due luci:
+   --luce-a e --luce-b (macchie sfocate trasparenti) */
 
-/* Sereno: azzurro di giorno, blu scuro di notte */
 .weather-background--sereno-giorno {
   background: linear-gradient(oklch(0.55 0.15 245), oklch(0.66 0.12 235));
+  --luce-a: oklch(0.85 0.1 220 / 0.55);
+  --luce-b: oklch(0.8 0.12 270 / 0.45);
 }
 .weather-background--sereno-notte {
   background: linear-gradient(oklch(0.2 0.06 265), oklch(0.3 0.08 255));
+  --luce-a: oklch(0.6 0.12 270 / 0.35);
+  --luce-b: oklch(0.5 0.12 245 / 0.4);
 }
-/* Nuvoloso: grigio */
 .weather-background--nuvoloso-giorno {
   background: linear-gradient(oklch(0.5 0.02 250), oklch(0.6 0.02 250));
+  --luce-a: oklch(0.85 0.02 250 / 0.4);
+  --luce-b: oklch(0.7 0.03 250 / 0.4);
 }
 .weather-background--nuvoloso-notte {
   background: linear-gradient(oklch(0.25 0.02 260), oklch(0.33 0.02 260));
+  --luce-a: oklch(0.5 0.03 260 / 0.3);
+  --luce-b: oklch(0.4 0.03 255 / 0.35);
 }
-/* Pioggia: grigio-blu scuro */
 .weather-background--pioggia-giorno {
   background: linear-gradient(oklch(0.4 0.04 250), oklch(0.5 0.04 245));
+  --luce-a: oklch(0.7 0.06 240 / 0.45);
+  --luce-b: oklch(0.6 0.05 255 / 0.4);
 }
 .weather-background--pioggia-notte {
   background: linear-gradient(oklch(0.2 0.03 260), oklch(0.28 0.03 255));
+  --luce-a: oklch(0.45 0.05 255 / 0.35);
+  --luce-b: oklch(0.35 0.04 265 / 0.4);
 }
-/* Temporale: ancora più scuro */
 .weather-background--temporale-giorno {
   background: linear-gradient(oklch(0.3 0.04 270), oklch(0.4 0.05 265));
+  --luce-a: oklch(0.5 0.08 275 / 0.45);
+  --luce-b: oklch(0.45 0.06 260 / 0.4);
 }
 .weather-background--temporale-notte {
   background: linear-gradient(oklch(0.18 0.03 270), oklch(0.25 0.04 265));
+  --luce-a: oklch(0.35 0.07 280 / 0.4);
+  --luce-b: oklch(0.3 0.05 265 / 0.4);
 }
-/* Neve: chiaro di giorno, blu scuro di notte */
 .weather-background--neve-giorno {
   background: linear-gradient(oklch(0.92 0.02 240), oklch(0.85 0.03 240));
+  --luce-a: oklch(1 0 0 / 0.6);
+  --luce-b: oklch(0.85 0.05 235 / 0.5);
 }
 .weather-background--neve-notte {
   background: linear-gradient(oklch(0.3 0.04 250), oklch(0.4 0.04 245));
+  --luce-a: oklch(0.6 0.06 245 / 0.35);
+  --luce-b: oklch(0.5 0.05 250 / 0.35);
 }
-/* Nebbia: grigio chiaro di giorno, grigio scuro di notte */
 .weather-background--nebbia-giorno {
   background: linear-gradient(oklch(0.88 0.01 250), oklch(0.8 0.01 250));
+  --luce-a: oklch(1 0 0 / 0.5);
+  --luce-b: oklch(0.75 0.01 250 / 0.5);
 }
 .weather-background--nebbia-notte {
   background: linear-gradient(oklch(0.3 0.01 250), oklch(0.38 0.01 250));
+  --luce-a: oklch(0.55 0.01 250 / 0.3);
+  --luce-b: oklch(0.45 0.01 250 / 0.35);
 }
 
-/* Tutti gli elementi dello sfondo sono posizionati liberamente dentro lo strato */
-.goccia,
-.fiocco,
-.nuvola,
-.banco-nebbia,
-.lampo {
+/* Le due luci: cerchi (border-radius: 50%) sfocati (filter: blur) che si muovono lentamente avanti e indietro
+   (alternate = l'animazione torna indietro da sola) */
+.luce {
   position: absolute;
-}
-
-/* Sole: un alone luminoso in alto a destra (solo sereno di giorno) */
-.weather-background--sereno-giorno .weather-background-layer::before {
-  content: '';
-  position: absolute;
-  top: -10%;
-  right: -10%;
-  width: 50vw;
-  height: 50vw;
   border-radius: 50%;
-  background: radial-gradient(oklch(1 0.1 95 / 0.5), transparent 70%);
-}
-
-/* Stelle: tanti puntini bianchi (radial-gradient) in posizioni diverse, che brillano piano (solo sereno di notte) */
-.weather-background--sereno-notte .weather-background-layer::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-image:
-    radial-gradient(1.5px 1.5px at 8% 6%, white, transparent),
-    radial-gradient(1px 1px at 22% 14%, white, transparent),
-    radial-gradient(2px 2px at 35% 5%, white, transparent),
-    radial-gradient(1px 1px at 47% 18%, white, transparent),
-    radial-gradient(1.5px 1.5px at 61% 8%, white, transparent),
-    radial-gradient(1px 1px at 74% 20%, white, transparent),
-    radial-gradient(2px 2px at 88% 10%, white, transparent),
-    radial-gradient(1px 1px at 15% 30%, white, transparent),
-    radial-gradient(1.5px 1.5px at 52% 34%, white, transparent),
-    radial-gradient(1px 1px at 82% 38%, white, transparent),
-    radial-gradient(1.5px 1.5px at 28% 52%, white, transparent),
-    radial-gradient(1px 1px at 68% 60%, white, transparent);
-  animation: stelle-brillano 4s ease-in-out infinite alternate;
-}
-@keyframes stelle-brillano {
-  from {
-    opacity: 0.5;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Gocce di pioggia: sottili righe azzurre che cadono dall'alto in basso (top va da -5% a 105% dello strato) */
-.goccia {
-  top: -5%;
-  width: 2px;
-  height: 16px;
-  background: oklch(0.85 0.05 235 / 0.6);
-  animation: goccia-cade 1.4s linear infinite;
-}
-.goccia:nth-child(3n) {
-  animation-duration: 1.8s;
-}
-.goccia:nth-child(4n) {
-  animation-duration: 1.2s;
-}
-@keyframes goccia-cade {
-  to {
-    top: 105%;
-  }
-}
-
-/* Lampo: un lampo di luce bianca ogni tanto (opacity = trasparenza) */
-.lampo {
-  inset: 0;
-  background: oklch(1 0 0 / 0.5);
-  opacity: 0;
-  animation: lampo-brilla 7s infinite;
-}
-@keyframes lampo-brilla {
-  0%,
-  92%,
-  100% {
-    opacity: 0;
-  }
-  93% {
-    opacity: 0.6;
-  }
-  94% {
-    opacity: 0;
-  }
-  95% {
-    opacity: 0.5;
-  }
-  97% {
-    opacity: 0;
-  }
-}
-
-/* Fiocchi di neve: palline bianche che scendono piano e ondeggiano a destra e sinistra */
-.fiocco {
-  top: -5%;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: oklch(1 0 0 / 0.85);
-  animation:
-    fiocco-cade 14s linear infinite,
-    fiocco-ondeggia 3s ease-in-out infinite alternate;
-}
-.fiocco:nth-child(3n) {
-  width: 4px;
-  height: 4px;
-  animation-duration: 18s, 4s;
-}
-.fiocco:nth-child(4n) {
-  animation-duration: 12s, 2.5s;
-}
-@keyframes fiocco-cade {
-  to {
-    top: 105%;
-  }
-}
-@keyframes fiocco-ondeggia {
-  from {
-    margin-left: -12px;
-  }
-  to {
-    margin-left: 12px;
-  }
-}
-
-/* Nuvole: macchie bianche sfocate (blur) che attraversano lo schermo lentamente da sinistra a destra */
-.nuvola {
-  top: 8%;
-  left: 0;
-  width: 40%;
-  height: 80px;
-  border-radius: 999px;
-  background: oklch(1 0 0 / 0.18);
-  filter: blur(20px);
-  animation: nuvola-scorre 70s linear infinite;
-}
-.nuvola:nth-child(2) {
-  top: 30%;
-  width: 55%;
-  animation-delay: -25s;
-}
-.nuvola:nth-child(3) {
-  top: 55%;
-  animation-delay: -50s;
-}
-@keyframes nuvola-scorre {
-  from {
-    transform: translateX(-110%);
-  }
-  to {
-    transform: translateX(260%);
-  }
-}
-
-/* Nebbia: fasce chiare e sfocate che si spostano molto lentamente da un lato all'altro */
-.banco-nebbia {
-  top: 15%;
-  left: -20%;
-  width: 140%;
-  height: 120px;
-  background: oklch(0.8 0 0 / 0.3);
   filter: blur(30px);
-  animation: nebbia-si-sposta 20s ease-in-out infinite alternate;
 }
-.banco-nebbia:nth-child(2) {
-  top: 40%;
-  animation-delay: -7s;
+.luce-a {
+  width: 140px;
+  height: 140px;
+  left: 10%;
+  top: -30px;
+  background: var(--luce-a);
+  animation: luce-a-si-sposta 14s ease-in-out infinite alternate;
 }
-.banco-nebbia:nth-child(3) {
-  top: 65%;
-  animation-delay: -14s;
+.luce-b {
+  width: 120px;
+  height: 120px;
+  right: 8%;
+  bottom: -30px;
+  background: var(--luce-b);
+  animation: luce-b-si-sposta 18s ease-in-out infinite alternate;
 }
-@keyframes nebbia-si-sposta {
-  from {
-    transform: translateX(-8%);
-  }
+@keyframes luce-a-si-sposta {
   to {
-    transform: translateX(8%);
+    transform: translate(80px, 30px);
+  }
+}
+@keyframes luce-b-si-sposta {
+  to {
+    transform: translate(-90px, -24px);
   }
 }
 
-/* Chi ha attivato "riduci movimento" nel sistema non vede animazioni */
+/* Chi ha attivato "riduci movimento" nel sistema vede le luci ferme */
 @media (prefers-reduced-motion: reduce) {
-  .weather-background-layer,
-  .weather-background-layer *,
-  .weather-background-layer::before {
+  .luce {
     animation: none;
   }
 }

@@ -1,0 +1,31 @@
+/* Elenco dei dettagli su due colonne */
+
+/* columns: 2 = "colonne": il testo si divide in due colonne, riempie prima la sinistra (3 righe) e poi la destra;
+   column-gap = spazio tra le colonne */
+.details-list {
+  columns: 2;
+  column-gap: 2rem;
+}
+
+/* break-inside: avoid = una riga non si spezza tra due colonne; border-bottom = linea sottile sotto ogni riga
+   (colore --pagina-linea, deciso dal tempo: vedi CityPage.css) */
+.details-list li {
+  break-inside: avoid;
+  border-bottom: 0.5px solid var(--pagina-linea, oklch(0 0 0 / 0.15));
+}
+
+/* Niente linea sotto l'ultima riga di ogni colonna: la terza (fine della colonna sinistra) e l'ultima */
+.details-list li:nth-child(3),
+.details-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Su schermi stretti c'è una colonna sola: la terza riga rimette la linea */
+@media (max-width: 767.98px) {
+  .details-list {
+    columns: 1;
+  }
+  .details-list li:nth-child(3) {
+    border-bottom: 0.5px solid var(--pagina-linea, oklch(0 0 0 / 0.15));
+  }
+}

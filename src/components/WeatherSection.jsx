@@ -1,3 +1,6 @@
+// L'immagine giusta per il codice dell'icona (es. "01d")
+import { ottieniIconaMeteo } from '../utils/weatherIcons.js'
+
 // Sezione del meteo di adesso: temperatura, icona, descrizione, minima, massima e percepita.
 // currentWeather = "meteo attuale": la risposta di OpenWeatherMap per il momento presente
 function WeatherSection({ currentWeather }) {
@@ -16,9 +19,9 @@ function WeatherSection({ currentWeather }) {
   // gap = spazio tra gli elementi; p-4 = spazio interno
   return (
     <section className="d-flex align-items-center gap-3 p-4">
-      {/* Immagine pronta di OpenWeatherMap; @2x = versione grande; alt="" = vuoto, perché la descrizione
+      {/* Icona del tempo (Meteocons); alt="" = vuoto, perché la descrizione
           è già scritta qui accanto e lo screen reader non deve leggerla due volte */}
-      <img src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt="" width="100" height="100" />
+      <img src={ottieniIconaMeteo(icon)} alt="" width="100" height="100" />
       <div>
         {/* Temperatura attuale in grande */}
         <p className="display-3 fw-semibold m-0">{temperatura}°</p>

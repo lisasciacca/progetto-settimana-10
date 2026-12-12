@@ -1,3 +1,6 @@
+// L'immagine giusta per il codice dell'icona (es. "01d")
+import { ottieniIconaMeteo } from '../utils/weatherIcons.js'
+
 // Previsioni dei prossimi giorni: una card per ogni giorno.
 // nextDays = "prossimi giorni": l'elenco dei giorni, ognuno con { date, tempMin, tempMax, icon, description, rainProbability }
 function Forecast({ nextDays }) {
@@ -28,7 +31,7 @@ function Forecast({ nextDays }) {
               <article className="card h-100 text-center p-3">
                 <h3 className="h6 text-capitalize">{etichettaGiorno}</h3>
                 <img
-                  src={`https://openweathermap.org/img/wn/${day.icon}@2x.png`}
+                  src={ottieniIconaMeteo(day.icon)}
                   alt={day.description}
                   width="80"
                   height="80"

@@ -10,6 +10,9 @@ import Forecast from '../components/Forecast.jsx'
 import HourlyChart from '../components/HourlyChart.jsx'
 import Footer from '../components/Footer.jsx'
 import WeatherBackground from '../components/WeatherBackground.jsx'
+import { ottieniTipoMeteo } from '../utils/weatherType.js'
+// Lo stile della parte bassa della pagina (sfondo e testo in base al tempo)
+import './CityPage.css'
 import { ottieniFasceOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
 
 // Pagina di dettaglio della città: mentre carica mostra il sole, se c'è un problema l'errore, altrimenti tutte le sezioni del meteo.
@@ -49,19 +52,29 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
   // airQualityIndex = "indice di qualità dell'aria" (da 1 a 5); "?." e "?? null" danno null se manca
   const airQualityIndex = weatherData.airQuality?.list[0].main.aqi ?? null
 
-  // WeatherBackground = "sfondo del meteo": avvolge tutto e sceglie lo sfondo dal codice dell'icona (es. "01d").
-  // Dentro, in ordine: CitySection = "sezione città" (foto, nome e paese), WeatherSection = "sezione meteo" (meteo di adesso),
+  // icon = "icona": il codice dell'icona del meteo attuale (es. "01d"); tipo = che tempo fa, momento = giorno o notte
+  const icon = weatherData.currentWeather.weather[0].icon
+  const { tipo, momento } = ottieniTipoMeteo(icon)
+
+  // In ordine: CitySection = "sezione città" (foto, nome, paese e orologio);
+  // WeatherBackground = "sfondo del meteo": lo sfondo animato, solo dietro WeatherSection = "sezione meteo" (meteo di adesso).
+  // Poi la parte bassa, con sfondo e testo scelti dal tempo (classe city-page--TIPO-MOMENTO, nel file CSS);
+  // flex-grow-1 = riempie lo spazio fino in fondo alla pagina. Dentro: HourlyChart = "grafico orario" (le colonne delle prossime 24 ore),
   // DetailsList = "elenco dei dettagli", Forecast = "previsioni" dei prossimi giorni (i 4 giorni completi),
-  // HourlyChart = "grafico orario" (le fasce da 3 ore), Footer = "piè di pagina" (credito della foto e nome)
+  // Footer = "piè di pagina" (credito della foto e nome)
   return (
-    <WeatherBackground icon={weatherData.currentWeather.weather[0].icon}>
+    <>
       <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto} />
-      <WeatherSection currentWeather={weatherData.currentWeather} />
-      <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
-      <Forecast nextDays={ottieniProssimiGiorni(weatherData.previsioniApi)} />
-      <HourlyChart hourly={ottieniFasceOrarie(weatherData.previsioniApi)} />
-      <Footer cityPhoto={weatherData.cityPhoto} />
-    </WeatherBackground>
+      <WeatherBackground icon={icon}>
+        <WeatherSection currentWeather={weatherData.currentWeather} />
+      </WeatherBackground>
+      <div className={`city-page city-page--${tipo}-${momento} flex-grow-1`}>
+        <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
+        <Forecast nextDays={ottieniProssimiGiorni(weatherData.previsioniApi)} />
+        <HourlyChart hourly={ottieniFasceOrarie(weatherData.previsioniApi)} />
+        <Footer cityPhoto={weatherData.cityPhoto} />
+      </div>
+    </>
   )
 }
 
