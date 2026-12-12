@@ -21,22 +21,23 @@ function WeatherSection({ currentWeather }) {
   const temperaturaMassima = Math.round(main.temp_max)
   const temperaturaPercepita = Math.round(main.feels_like)
 
-  // section = sezione; vetro = la barra di vetro scuro (nel file index.css); d-flex flex-wrap align-items-center = icona e testi in riga,
-  // allineati in verticale, e su schermi stretti vanno a capo; gap-3 = spazio tra gli elementi;
-  // rounded-4 = angoli arrotondati; px-3 py-2 = spazio interno
+  // section = sezione; vetro = la barra di vetro scuro (nel file index.css); d-inline-flex = "flex in linea": la barra è larga
+  // quanto il suo contenuto (non a tutta larghezza); flex-wrap align-items-center = icona e testi in riga, allineati in verticale,
+  // e su schermi stretti vanno a capo; gap-3 = spazio tra gli elementi; rounded-4 = angoli arrotondati; px-4 py-3 = spazio interno
   return (
-    <section className="vetro d-flex flex-wrap align-items-center gap-3 rounded-4 px-3 py-2">
+    <section className="vetro d-inline-flex flex-wrap align-items-center gap-3 rounded-4 px-4 py-3">
       {/* Icona del tempo (Meteocons); alt="" = vuoto, perché la descrizione
           è già scritta qui accanto e lo screen reader non deve leggerla due volte */}
       <img src={ottieniIconaMeteo(icon)} alt="" width="64" height="64" />
       {/* Temperatura attuale in grande */}
       <p className="display-4 fw-normal m-0">{temperatura}°</p>
-      {/* Descrizione del tempo */}
-      <p className="fs-5 m-0">{descrizioneMaiuscola}</p>
-      {/* Minima, massima e percepita di oggi; ms-auto = "margine a sinistra automatico", le spinge a destra */}
-      <p className="weather-bar-stat ms-auto m-0">
-        Min {temperaturaMinima}° · Max {temperaturaMassima}° · Percepita {temperaturaPercepita}°
-      </p>
+      {/* Descrizione del tempo (sopra) e minima, massima e percepita di oggi (sotto), una sopra l'altra */}
+      <div>
+        <p className="fs-5 m-0">{descrizioneMaiuscola}</p>
+        <p className="weather-bar-stat m-0">
+          Min {temperaturaMinima}° · Max {temperaturaMassima}° · Percepita {temperaturaPercepita}°
+        </p>
+      </div>
     </section>
   )
 }
