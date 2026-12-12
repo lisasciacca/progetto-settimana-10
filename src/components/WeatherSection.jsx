@@ -9,6 +9,10 @@ function WeatherSection({ currentWeather }) {
   // icon = "icona": il codice dell'immagine (es. "01d" = sole di giorno); description = "descrizione" (es. "cielo sereno")
   const { icon, description } = weather[0]
 
+  // descrizioneMaiuscola = la descrizione con la prima lettera maiuscola: charAt(0) = "carattere in posizione 0" (la prima lettera),
+  // toUpperCase = "in maiuscolo", slice(1) = "il resto del testo dalla seconda lettera". Esempio: "nubi sparse" diventa "Nubi sparse"
+  const descrizioneMaiuscola = description.charAt(0).toUpperCase() + description.slice(1)
+
   // Math.round = "arrotonda": 12.4 diventa 12, 12.6 diventa 13
   const temperatura = Math.round(main.temp)
   const temperaturaMinima = Math.round(main.temp_min)
@@ -26,7 +30,7 @@ function WeatherSection({ currentWeather }) {
         {/* Temperatura attuale in grande */}
         <p className="display-3 fw-semibold m-0">{temperatura}°</p>
         {/* Descrizione del tempo */}
-        <p className="fs-5 m-0">{description}</p>
+        <p className="fs-5 m-0">{descrizioneMaiuscola}</p>
         {/* Minima, massima e percepita di oggi */}
         <p className="m-0">
           Min {temperaturaMinima}° · Max {temperaturaMassima}° · Percepita {temperaturaPercepita}°
