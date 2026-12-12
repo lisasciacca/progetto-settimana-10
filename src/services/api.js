@@ -84,12 +84,13 @@ export function getAirQuality(latitude, longitude) {
 }
 
 // Cerca su Pixabay le foto per un testo e restituisce l'elenco dei risultati (hits = "risultati trovati", fino a 20).
+// min_width=1280 = "larghezza minima 1280": Pixabay scarta le foto più piccole, così lo sfondo non risulta sgranato.
 // searchText = "testo di ricerca"
 async function cercaFotoPixabay(searchText) {
   // encodedSearchText = "testo di ricerca codificato": per esempio "Roma Italy"
   const encodedSearchText = encodeURIComponent(searchText)
   const searchResults = await fetchJson(
-    `https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodedSearchText}&image_type=photo&orientation=horizontal&per_page=20&safesearch=true`,
+    `https://pixabay.com/api/?key=${PIXABAY_KEY}&q=${encodedSearchText}&image_type=photo&orientation=horizontal&min_width=1280&per_page=20&safesearch=true`,
   )
 
   return searchResults.hits
