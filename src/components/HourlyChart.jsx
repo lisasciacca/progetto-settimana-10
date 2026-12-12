@@ -56,9 +56,9 @@ const etichetteTemperatura = {
 }
 
 // Grafico delle prossime 24 ore: colonne con ora, icona e probabilità di pioggia, e sotto la linea della temperatura.
-// colonne = l'elenco delle colonne, ognuna con { tipo, orario, icon, temperature, rainProbability }
+// colonne = l'elenco delle colonne, ognuna con { tipo, orario, icon, temperature, rainProbability }; titolo = il titolo della sezione
 // (tipo: 'ora' = adesso, 'fascia' = ogni 3 ore, 'alba' e 'tramonto')
-function HourlyChart({ colonne }) {
+function HourlyChart({ colonne, titolo = 'Prossime ore' }) {
   // scorrevoleRef = "riferimento allo scorrevole": ci serve per scorrere la fascia con le frecce
   const scorrevoleRef = useRef(null)
   // Se si può ancora scorrere indietro o avanti: le frecce compaiono solo quando servono
@@ -157,7 +157,7 @@ function HourlyChart({ colonne }) {
   // tabIndex=0 = si può raggiungere con la tastiera e scorrere con le frecce della tastiera
   return (
     <section className="contenuto-centrato">
-      <h2 className="h4">Prossime ore</h2>
+      <h2 className="h4 titolo-con-ombra">{titolo}</h2>
       <div className="orario vetro position-relative rounded-4 py-2">
         {puoScorrereIndietro && (
           <button

@@ -83,6 +83,14 @@ export function getAirQuality(latitude, longitude) {
   )
 }
 
+// Previsioni della qualità dell'aria (una per ogni ora dei prossimi giorni): servono quando si sceglie un giorno futuro.
+// Ogni voce ha il momento (dt) e l'indice da 1 (buona) a 5 (molto scarsa)
+export function getAirQualityForecast(latitude, longitude) {
+  return fetchJson(
+    `${OPENWEATHER_URL}/data/2.5/air_pollution/forecast?lat=${latitude}&lon=${longitude}&appid=${OPENWEATHER_KEY}`,
+  )
+}
+
 // Cerca su Pixabay le foto per un testo e restituisce l'elenco dei risultati (hits = "risultati trovati", fino a 20).
 // min_width=1280 = "larghezza minima 1280": Pixabay scarta le foto più piccole, così lo sfondo non risulta sgranato.
 // searchText = "testo di ricerca"

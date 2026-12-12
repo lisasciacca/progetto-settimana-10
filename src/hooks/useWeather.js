@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { getAirQuality, getCityPhoto, ottieniCoordinate, getCurrentWeather, ottieniPrevisioni } from '../services/api.js'
+import { getAirQuality, getAirQualityForecast, getCityPhoto, ottieniCoordinate, getCurrentWeather, ottieniPrevisioni } from '../services/api.js'
 
 // Carica tutti i dati di una città. Restituisce { status, weatherData } (stato e dati meteo).
 // Se arrivano anche paese, latitudine e longitudine (città scelta dai suggerimenti) usa quelli, così le città con lo stesso nome
 // non si confondono; altrimenti cerca la città per nome.
 // status può essere: 'loading' (caricamento in corso), 'success' (dati pronti), 'notfound' (la città non esiste)
-// oppure 'error' (errore di rete o dell'API). weatherData contiene { city, currentWeather, previsioniApi, airQuality, cityPhoto }
+// oppure 'error' (errore di rete o dell'API). weatherData contiene { city, currentWeather, previsioniApi, airQuality, airQualityForecast, cityPhoto }
 // quando status è 'success', altrimenti è null.
 function useWeather(cityName, paese, latitudine, longitudine) {
   // weatherState = "stato del meteo"; setWeatherState è la funzione che lo cambia.
@@ -39,13 +39,14 @@ function useWeather(cityName, paese, latitudine, longitudine) {
         }
 
         // Meteo attuale e previsioni sono indispensabili: se falliscono si va in errore.
-        // La qualità dell'aria è facoltativa: se fallisce vale null e la pagina funziona lo stesso.
-        // Promise.all = "tutte le promesse": fa le 3 richieste insieme e aspetta che finiscano tutte.
+        // La qualità dell'aria (di adesso e le previsioni dei prossimi giorni) è facoltativa: se fallisce vale null e la pagina funziona lo stesso.
+        // Promise.all = "tutte le promesse": fa le 4 richieste insieme e aspetta che finiscano tutte.
         // La foto NON si aspetta qui: la pagina compare subito e la foto arriva dopo (vedi più sotto)
-        const [currentWeather, previsioniApi, airQuality] = await Promise.all([
+        const [currentWeather, previsioniApi, airQuality, airQualityForecast] = await Promise.all([
           getCurrentWeather(city.latitude, city.longitude),
           ottieniPrevisioni(city.latitude, city.longitude),
           getAirQuality(city.latitude, city.longitude).catch(() => null),
+          getAirQualityForecast(city.latitude, city.longitude).catch(() => null),
         ])
 
         // Se la città non è cambiata nel frattempo, salva i dati con stato 'success' (successo), per ora senza foto (cityPhoto: null)
@@ -53,7 +54,7 @@ function useWeather(cityName, paese, latitudine, longitudine) {
           setWeatherState({
             chiave,
             status: 'success',
-            weatherData: { city, currentWeather, previsioniApi, airQuality, cityPhoto: null },
+            weatherData: { city, currentWeather, previsioniApi, airQuality, airQualityForecast, cityPhoto: null },
           })
         }
 
