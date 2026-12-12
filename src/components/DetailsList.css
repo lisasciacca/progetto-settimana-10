@@ -1,14 +1,12 @@
 /* Elenco dei dettagli su due colonne, dentro un riquadro di vetro scuro (classe vetro, in index.css) */
 
-/* columns: 2 = "colonne": il testo si divide in due colonne, riempie prima la sinistra (3 righe) e poi la destra;
-   column-gap = spazio tra le colonne */
+/* Il testo si divide in due colonne: riempie prima la sinistra (3 righe) e poi la destra, con spazio in mezzo */
 .details-list {
   columns: 2;
   column-gap: 2rem;
 }
 
-/* break-inside: avoid = una riga non si spezza tra due colonne; border-bottom = linea sottile sotto ogni riga
-   (bianca e trasparente) */
+/* Una riga non si spezza tra due colonne; sotto ogni riga c'è una linea sottile (bianca e trasparente) */
 .details-list li {
   break-inside: avoid;
   border-bottom: 0.5px solid oklch(1 0 0 / 0.3);

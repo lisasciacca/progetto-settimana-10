@@ -1,6 +1,6 @@
 /* Card dei giorni cliccabili: sono pulsanti di vetro. Le regole hanno .vetro nel selettore per avere la precedenza sullo stile del vetro */
 
-/* cursor: pointer = il mouse diventa la manina; transition = il cambio di colore è graduale */
+/* Il mouse diventa la manina e il cambio di colore è graduale */
 .carta-giorno.vetro {
   cursor: pointer;
   transition: background 0.2s;
@@ -11,13 +11,13 @@
   background: oklch(1 0 0 / 0.14);
 }
 
-/* Card scelta (aria-pressed="true" = "premuto"): sfondo più chiaro e anello bianco (box-shadow: non sposta nulla, a differenza di un bordo più spesso) */
+/* Card scelta: sfondo più chiaro e anello bianco (l'anello non sposta nulla, a differenza di un bordo più spesso) */
 .carta-giorno.vetro[aria-pressed='true'] {
   background: oklch(1 0 0 / 0.2);
   box-shadow: 0 0 0 1.5px oklch(1 0 0 / 0.9);
 }
 
-/* Con la tastiera (focus-visible) compare un contorno bianco, così si vede dov'è il focus; outline = contorno */
+/* Con la tastiera compare un contorno bianco, così si vede dov'è il focus */
 .carta-giorno.vetro:focus-visible {
   outline: 2px solid white;
   outline-offset: 2px;

@@ -1,6 +1,5 @@
 /* Sezione della città: altezza e spazio in alto */
 
-/* min-height = altezza minima */
 .city-section {
   min-height: 46vh;
 }

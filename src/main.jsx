@@ -1,8 +1,8 @@
-// StrictMode = "modalità rigorosa": in sviluppo controlla il codice e segnala i problemi
+// In sviluppo controlla il codice e segnala i problemi
 import { StrictMode } from 'react'
-// createRoot = "crea la radice": collega React alla pagina
+// Collega React alla pagina
 import { createRoot } from 'react-dom/client'
-// BrowserRouter = "router del browser": permette di cambiare pagina cambiando l'indirizzo
+// Permette di cambiare pagina cambiando l'indirizzo
 import { BrowserRouter } from 'react-router-dom'
 // Lo stile di Bootstrap
 import 'bootstrap/dist/css/bootstrap.min.css'

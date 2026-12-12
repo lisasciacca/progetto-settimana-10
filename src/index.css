@@ -1,4 +1,4 @@
-/* Font di tutto il sito: Outfit (caricata in index.html). --bs-body-font-family = "font del corpo" di Bootstrap */
+/* Font di tutto il sito: Outfit (caricata in index.html) */
 :root {
   --bs-body-font-family: 'Outfit', sans-serif;
 }
@@ -11,13 +11,13 @@
 }
 
 /* Sfondo di riserva di tutto il sito: sfumatura azzurra (colori OKLCH). Dietro le pagine di caricamento e quando la foto manca;
-   min-height 100vh = alta almeno quanto lo schermo, così la sfumatura copre tutta la pagina */
+   l'altezza minima è quella dello schermo, così la sfumatura copre tutta la pagina */
 body {
   min-height: 100vh;
   background: linear-gradient(oklch(0.75 0.1 235), oklch(0.5 0.12 250)) fixed;
 }
 
-/* Vetro scuro: sfondo scuro trasparente, bordo sottile chiaro e sfocatura (backdrop-filter = "filtro dello sfondo")
+/* Vetro scuro: sfondo scuro trasparente, bordo sottile chiaro e sfocatura
    di ciò che sta dietro, cioè la foto. Il testo è bianco. -webkit- è la versione per Safari */
 .vetro {
   background: oklch(0.15 0.02 250 / 0.45);

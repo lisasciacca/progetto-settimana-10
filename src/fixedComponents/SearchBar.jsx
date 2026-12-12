@@ -1,20 +1,19 @@
-// useState = "usa stato": tiene in memoria un valore; quando cambia, la pagina si aggiorna
-// useEffect = "usa effetto": esegue del codice dopo che la pagina è stata mostrata (qui: cerca i suggerimenti)
+// Per tenere in memoria un valore (quando cambia, la pagina si aggiorna)
+// e per eseguire del codice dopo che la pagina è stata mostrata (qui: cerca i suggerimenti)
 import { useEffect, useState } from 'react'
-// useNavigate = "usa navigazione": dà una funzione per andare a un'altra pagina
+// Dà una funzione per andare a un'altra pagina
 import { useNavigate } from 'react-router-dom'
-// cercaSuggerimentiCitta = "cerca suggerimenti di città": chiede a OpenWeatherMap le città che corrispondono al testo
+// Chiede a OpenWeatherMap le città che corrispondono al testo
 import { cercaSuggerimentiCitta } from '../services/api.js'
 
 // Quante lettere servono prima di cercare i suggerimenti, e quanti millisecondi aspettare dopo l'ultima lettera scritta
 const LETTERE_MINIME = 3
 const ATTESA_MILLISECONDI = 400
 
-// Barra di ricerca (search bar): un campo di testo e un pulsante per cercare una città, con un menu di suggerimenti mentre scrivi.
+// Barra di ricerca: un campo di testo e un pulsante per cercare una città, con un menu di suggerimenti mentre scrivi.
 function SearchBar() {
   const [testoRicerca, setTestoRicerca] = useState('')
-  // suggerimenti = le città trovate per il testo scritto; menuAperto = "menu aperto": se l'elenco è visibile;
-  // indiceAttivo = "posizione attiva": quale suggerimento è evidenziato con le frecce (-1 = nessuno)
+  // Le città trovate per il testo scritto, se l'elenco è visibile e quale suggerimento è evidenziato con le frecce (-1 = nessuno)
   const [suggerimenti, setSuggerimenti] = useState([])
   const [menuAperto, setMenuAperto] = useState(false)
   const [indiceAttivo, setIndiceAttivo] = useState(-1)
@@ -29,7 +28,7 @@ function SearchBar() {
       return
     }
 
-    // annullata = se il testo cambia prima della risposta, la risposta vecchia viene ignorata
+    // Se il testo cambia prima della risposta, la risposta vecchia viene ignorata
     let annullata = false
     const timer = setTimeout(async () => {
       try {
@@ -56,13 +55,13 @@ function SearchBar() {
   const suggerimentiVisibili = testoRicerca.trim().length >= LETTERE_MINIME ? suggerimenti : []
   const mostraMenu = menuAperto && suggerimentiVisibili.length > 0
 
-  // vaiAllaCitta = "vai alla città": apre la pagina della città, svuota il campo e chiude il menu.
-  // suggerimento = la città scelta dall'elenco (se c'è): le sue coordinate vanno nell'indirizzo, così non si confonde con una città dallo stesso nome
+  // Apre la pagina della città, svuota il campo e chiude il menu.
+  // Il suggerimento è la città scelta dall'elenco (se c'è): le sue coordinate vanno nell'indirizzo, così non si confonde con una città dallo stesso nome
   function vaiAllaCitta(nomeCitta, suggerimento) {
     // Va alla pagina della città. encodeURIComponent rende il nome sicuro nell'indirizzo (spazi, accenti)
     let indirizzo = `/citta/${encodeURIComponent(nomeCitta)}`
 
-    // URLSearchParams = "parametri di ricerca": costruisce la parte dopo il "?" (es. ?paese=IT&lat=41.7&lon=12.3)
+    // Costruisce la parte dopo il "?" (es. ?paese=IT&lat=41.7&lon=12.3)
     if (suggerimento) {
       const parametri = new URLSearchParams({
         paese: suggerimento.paese,
@@ -78,7 +77,7 @@ function SearchBar() {
     setIndiceAttivo(-1)
   }
 
-  // gestisciInvio = "gestisci l'invio": parte quando premi il pulsante o invio
+  // Parte quando premi il pulsante o invio
   function gestisciInvio(evento) {
     evento.preventDefault()
 
@@ -97,7 +96,7 @@ function SearchBar() {
     vaiAllaCitta(nomeCitta)
   }
 
-  // gestisciTasti = "gestisci i tasti": frecce su/giù per scegliere un suggerimento, Esc per chiudere il menu
+  // Frecce su/giù per scegliere un suggerimento, Esc per chiudere il menu
   function gestisciTasti(evento) {
     if (evento.key === 'Escape') {
       setMenuAperto(false)
@@ -110,7 +109,7 @@ function SearchBar() {
     }
 
     if (evento.key === 'ArrowDown') {
-      // preventDefault = "impedisci il comportamento normale" (qui: il cursore che salta a fine testo)
+      // Impedisce il comportamento normale (qui: il cursore che salta a fine testo)
       evento.preventDefault()
       setIndiceAttivo((indice) => (indice + 1) % suggerimentiVisibili.length)
     } else if (evento.key === 'ArrowUp') {
@@ -119,7 +118,7 @@ function SearchBar() {
     }
   }
 
-  // Quando il focus esce da tutta la barra (campo e menu) il menu si chiude; relatedTarget = "elemento che riceve il focus"
+  // Quando il focus esce da tutta la barra (campo e menu) il menu si chiude
   function gestisciUscita(evento) {
     if (!evento.currentTarget.contains(evento.relatedTarget)) {
       setMenuAperto(false)
@@ -128,16 +127,15 @@ function SearchBar() {
   }
 
   return (
-    // position-relative = il menu dei suggerimenti si posiziona rispetto a questo modulo; ricerca-modulo = su mobile sta a destra (stile in Header.css)
+    // Il menu dei suggerimenti si posiziona rispetto a questo modulo; su mobile il modulo sta a destra (stile in Header.css)
     <form className="ricerca-modulo d-flex position-relative" role="search" onSubmit={gestisciInvio} onBlur={gestisciUscita}>
-      {/* label = "etichetta": nascosta alla vista, letta dai lettori di schermo */}
+      {/* Etichetta nascosta alla vista, letta dai lettori di schermo */}
       <label htmlFor="ricerca-citta" className="visually-hidden">
         Cerca una città
       </label>
-      {/* ricerca-campo rounded-pill = campo di vetro con gli angoli completamente arrotondati (stile nel file Header.css);
-          value = il testo mostrato; onChange = "al cambiamento": salva ciò che scrivi e apre il menu; placeholder = testo di esempio.
-          role="combobox" e gli attributi aria-* dicono ai lettori di schermo che c'è un elenco di suggerimenti e quale è evidenziato;
-          autoComplete="off" = spegne i suggerimenti del browser, ci sono i nostri */}
+      {/* Campo di vetro con gli angoli completamente arrotondati (stile nel file Header.css); salva ciò che scrivi e apre il menu.
+          Gli attributi per i lettori di schermo dicono che c'è un elenco di suggerimenti e quale è evidenziato;
+          i suggerimenti del browser sono spenti, ci sono i nostri */}
       <input
         id="ricerca-citta"
         type="search"
@@ -157,16 +155,16 @@ function SearchBar() {
         }}
         onKeyDown={gestisciTasti}
       />
-      {/* Pulsante che invia il modulo: ricerca-pulsante = pulsante di vetro (stile nel file Header.css).
-          Dentro c'è la lente d'ingrandimento (icona di Bootstrap Icons): aria-label = "etichetta" letta dai lettori di schermo,
-          perché senza testo non saprebbero cos'è; aria-hidden = l'icona in sé viene ignorata; fill="currentColor" = prende il colore del testo */}
+      {/* Pulsante che invia il modulo: di vetro (stile nel file Header.css).
+          Dentro c'è la lente d'ingrandimento (icona di Bootstrap Icons): l'etichetta è letta dai lettori di schermo,
+          perché senza testo non saprebbero cos'è; l'icona in sé viene ignorata e prende il colore del testo */}
       <button type="submit" className="ricerca-pulsante rounded-pill" aria-label="Cerca">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
           <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
         </svg>
       </button>
       {/* Elenco dei suggerimenti: compare sotto il campo solo se ci sono città trovate.
-          onMouseDown con preventDefault = cliccando una voce il campo non perde il focus, così il click funziona */}
+          Cliccando una voce il campo non perde il focus, così il click funziona */}
       {mostraMenu && (
         <ul id="ricerca-suggerimenti" role="listbox" className="ricerca-suggerimenti list-unstyled">
           {suggerimentiVisibili.map((citta, indice) => (

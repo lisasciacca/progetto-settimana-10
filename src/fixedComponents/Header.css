@@ -1,15 +1,13 @@
 /* Header di vetro scuro: sfondo scuro trasparente e sfocatura di ciò che sta sotto (la foto) */
 
-/* background = sfondo, scuro al 45% (OKLCH); backdrop-filter: blur = "filtro dello sfondo: sfoca",
-   sfoca ciò che sta dietro all'header di 10 pixel. -webkit- è la versione per Safari */
+/* Sfondo scuro al 45% (OKLCH) e sfocatura di 10 pixel di ciò che sta dietro all'header. -webkit- è la versione per Safari */
 .header-glass {
   background: oklch(0.15 0.02 250 / 0.45);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
-/* Nome del sito: font Josefin Sans (caricata in index.html), lettere spaziate (letter-spacing = "spazio tra le lettere")
-   e dimensione di 1.5rem */
+/* Nome del sito: font Josefin Sans (caricata in index.html), lettere spaziate e dimensione di 1.5rem */
 .header-nome {
   font-family: 'Josefin Sans', sans-serif;
   font-size: 1.5rem;
@@ -17,7 +15,7 @@
 }
 
 /* Campo di ricerca di vetro: sfondo bianco molto trasparente, bordo sottile chiaro, testo bianco e sfocatura.
-   width = larghezza, piccola; font-size = dimensione del testo; padding = spazio interno; ::placeholder = il testo di esempio, bianco un po' più tenue */
+   Larghezza piccola; il testo di esempio (placeholder) è bianco un po' più tenue */
 .ricerca-campo {
   width: 11rem;
   padding: 0.25rem 0.85rem;
@@ -33,18 +31,18 @@
   color: oklch(1 0 0 / 0.75);
 }
 
-/* Quando il campo è selezionato (focus) compare un anello bianco, così chi usa la tastiera vede dov'è; outline = contorno */
+/* Quando il campo è selezionato compare un anello bianco, così chi usa la tastiera vede dov'è */
 .ricerca-campo:focus {
   outline: 2px solid white;
   outline-offset: 2px;
 }
 
-/* La X per cancellare il testo (cancel button = "pulsante annulla") di Chrome è scura: filter invert la rende bianca */
+/* La X di Chrome per cancellare il testo è scura: l'inversione dei colori la rende bianca */
 .ricerca-campo::-webkit-search-cancel-button {
   filter: invert(1);
 }
 
-/* Pulsante di vetro: sfondo bianco al 20%, bordo e testo bianchi; al passaggio del mouse (hover) e con la tastiera (focus-visible)
+/* Pulsante di vetro: sfondo bianco al 20%, bordo e testo bianchi; al passaggio del mouse e con la tastiera
    si schiarisce */
 .ricerca-pulsante {
   display: inline-flex;
@@ -65,7 +63,7 @@
   outline-offset: 2px;
 }
 
-/* Menu dei suggerimenti sotto la barra di ricerca: sta sotto il campo (top-100 = subito sotto) e largo quanto la barra.
+/* Menu dei suggerimenti sotto la barra di ricerca: sta subito sotto il campo ed è largo quanto la barra.
    Sfondo scuro quasi pieno, perché la sfocatura dentro l'header sfocato non si vedrebbe */
 .ricerca-suggerimenti {
   position: absolute;
@@ -92,8 +90,8 @@
   background: oklch(1 0 0 / 0.2);
 }
 
-/* Pill e barra di ricerca insieme, a destra: margin-left: auto = "margine a sinistra automatico", li spinge a destra;
-   flex-wrap = se non ci stanno accanto vanno a capo; justify-content: flex-end = allineati a destra; gap = spazio tra gli elementi */
+/* Pill e barra di ricerca insieme, a destra: un margine automatico a sinistra li spinge a destra;
+   se non ci stanno accanto vanno a capo, allineati a destra, con spazio tra gli elementi */
 .header-destra {
   display: flex;
   flex-wrap: wrap;
@@ -103,9 +101,8 @@
   margin-left: auto;
 }
 
-/* Su mobile (sotto i 768px): display: contents = "il contenitore non conta", pill e barra si dispongono direttamente nell'header.
-   Le pill vanno in una riga a parte, in fondo (order: 1 = "ordine 1", dopo gli altri elementi che hanno ordine 0;
-   width: 100% = riga intera); la barra di ricerca va a destra, sulla stessa riga del nome */
+/* Su mobile (sotto i 768px) il contenitore non conta: pill e barra si dispongono direttamente nell'header.
+   Le pill vanno in una riga a parte, in fondo (dopo gli altri elementi) e a tutta larghezza; la barra di ricerca va a destra, sulla stessa riga del nome */
 @media (max-width: 767.98px) {
   .header-destra {
     display: contents;

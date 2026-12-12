@@ -1,21 +1,20 @@
-// Link = collegamento che cambia pagina senza ricaricare il sito
+// Collegamento che cambia pagina senza ricaricare il sito
 import { Link } from 'react-router-dom'
 
-// Ricerche recenti (recent searches): le ultime città cercate, mostrate come "pill" (pulsanti arrotondati).
-// ricercheRecenti = l'elenco dei nomi delle città, arriva dal componente che usa questo
+// Le ultime città cercate, mostrate come "pill" (pulsanti arrotondati).
+// L'elenco dei nomi delle città arriva dal componente che usa questo
 function RecentSearches({ ricercheRecenti }) {
   // Se l'elenco è vuoto, non mostra niente
   if (ricercheRecenti.length === 0) {
     return null
   }
 
-  // nav = zona di navigazione; aria-label = nome letto dai lettori di schermo.
-  // list-unstyled = lista senza puntini; d-flex flex-wrap gap-2 = pill in riga, che vanno a capo se manca spazio;
-  // justify-content-center = centrate (mobile); justify-content-md-end = da schermi medi in su allineate a destra
+  // Zona di navigazione con un nome letto dai lettori di schermo.
+  // Lista senza puntini, con le pill in riga che vanno a capo se manca spazio: centrate su mobile, da schermi medi in su allineate a destra
   return (
     <nav aria-label="Ricerche recenti">
       <ul className="list-unstyled d-flex flex-wrap justify-content-center justify-content-md-end gap-2 mb-0">
-        {/* map = "per ogni": crea una pill per ogni città. key = etichetta unica che serve a React */}
+        {/* Crea una pill per ogni città; la chiave è un'etichetta unica che serve a React */}
         {ricercheRecenti.map((nomeCitta) => (
           <li key={nomeCitta}>
             {/* Cliccando la pill si va alla pagina di quella città */}

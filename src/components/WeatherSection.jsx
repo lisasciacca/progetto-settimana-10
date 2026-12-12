@@ -4,29 +4,28 @@ import { ottieniIconaMeteo } from '../utils/weatherIcons.js'
 import './WeatherSection.css'
 
 // Barra di vetro del meteo di adesso, sta in basso sulla foto: temperatura, icona, descrizione, minima, massima e percepita.
-// currentWeather = "meteo attuale": la risposta di OpenWeatherMap per il momento presente
+// currentWeather è la risposta di OpenWeatherMap per il momento presente
 function WeatherSection({ currentWeather }) {
-  // main = i valori principali (le temperature); weather[0] = la descrizione del tempo (la prima dell'elenco)
+  // I valori principali (le temperature) e la descrizione del tempo (la prima dell'elenco)
   const { main, weather } = currentWeather
-  // icon = "icona": il codice dell'immagine (es. "01d" = sole di giorno); description = "descrizione" (es. "cielo sereno")
+  // Il codice dell'immagine (es. "01d" = sole di giorno) e la descrizione (es. "cielo sereno")
   const { icon, description } = weather[0]
 
-  // descrizioneMaiuscola = la descrizione con la prima lettera maiuscola: charAt(0) = "carattere in posizione 0" (la prima lettera),
-  // toUpperCase = "in maiuscolo", slice(1) = "il resto del testo dalla seconda lettera". Esempio: "nubi sparse" diventa "Nubi sparse"
+  // La descrizione con la prima lettera maiuscola: si prende la prima lettera, la si mette in maiuscolo e si aggiunge il resto del testo.
+  // Esempio: "nubi sparse" diventa "Nubi sparse"
   const descrizioneMaiuscola = description.charAt(0).toUpperCase() + description.slice(1)
 
-  // Math.round = "arrotonda": 12.4 diventa 12, 12.6 diventa 13
+  // Le temperature arrotondate: 12.4 diventa 12, 12.6 diventa 13
   const temperatura = Math.round(main.temp)
   const temperaturaMinima = Math.round(main.temp_min)
   const temperaturaMassima = Math.round(main.temp_max)
   const temperaturaPercepita = Math.round(main.feels_like)
 
-  // section = sezione; vetro = la barra di vetro scuro (nel file index.css); d-inline-flex = "flex in linea": la barra è larga
-  // quanto il suo contenuto (non a tutta larghezza); flex-wrap align-items-center = icona e testi in riga, allineati in verticale,
-  // e su schermi stretti vanno a capo; gap-3 = spazio tra gli elementi; rounded-4 = angoli arrotondati; px-4 py-3 = spazio interno
+  // La barra è di vetro scuro (stile nel file index.css) ed è larga quanto il suo contenuto (non a tutta larghezza);
+  // icona e testi stanno in riga, allineati in verticale, e su schermi stretti vanno a capo
   return (
     <section className="vetro d-inline-flex flex-wrap align-items-center gap-3 rounded-4 px-4 py-3">
-      {/* Icona del tempo (Meteocons); alt="" = vuoto, perché la descrizione
+      {/* Icona del tempo (Meteocons); l'alt è vuoto perché la descrizione
           è già scritta qui accanto e lo screen reader non deve leggerla due volte */}
       <img src={ottieniIconaMeteo(icon)} alt="" width="64" height="64" />
       {/* Temperatura attuale in grande */}

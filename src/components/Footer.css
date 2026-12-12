@@ -1,6 +1,6 @@
 /* Footer: una linea sottile sopra, dello stesso colore del testo ma più trasparente */
 
-/* border-top = bordo in alto; color-mix = "mescola colori": il colore del testo (currentColor) al 40%, il resto trasparente */
+/* La linea è del colore del testo al 40%, il resto trasparente */
 .footer-line {
   border-top: 1px solid color-mix(in oklab, currentColor 40%, transparent);
 }

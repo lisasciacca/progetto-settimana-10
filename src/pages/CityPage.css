@@ -1,6 +1,5 @@
-/* Foto della città come sfondo di tutta la pagina: ferma (position: fixed) dietro a tutto (z-index: -1).
-   inset: 0 = occupa tutto lo schermo. La foto copre lo spazio senza deformarsi (object-fit: cover);
-   il velo scuro (::after = "dopo": uno strato sopra la foto) serve a far leggere i testi */
+/* Foto della città come sfondo di tutta la pagina: ferma dietro a tutto e a tutto schermo.
+   La foto copre lo spazio senza deformarsi; il velo scuro (uno strato sopra la foto) serve a far leggere i testi */
 .sfondo-citta {
   position: fixed;
   inset: 0;

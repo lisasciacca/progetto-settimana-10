@@ -1,5 +1,5 @@
 /* Logo di Skyline: effetto vetro texturizzato, sfumatura crema -> azzurro */
-/* .logo = il contenitore. --logo-from / --logo-to = "colore di partenza / di arrivo" della sfumatura */
+/* Il contenitore. Le variabili sono il colore di partenza e di arrivo della sfumatura */
 .logo {
   --logo-from: ivory;
   --logo-to: oklch(0.74 0.13 238);
@@ -9,15 +9,15 @@
   flex-shrink: 0;
 }
 
-/* filters = "filtri": l'svg con i filtri dell'effetto vetro non si vede (grandezza 0) */
+/* L'svg con i filtri dell'effetto vetro non si vede (grandezza 0) */
 .logo-filters {
   position: absolute;
   width: 0;
   height: 0;
 }
 
-/* pattern = "motivo": il quadrato di 250px con la sfumatura a 45 gradi, bordi arrotondati.
-   transform-origin = punto da cui parte il rimpicciolimento (angolo in alto a sinistra) */
+/* Il motivo: il quadrato di 250px con la sfumatura a 45 gradi, bordi arrotondati.
+   Il rimpicciolimento parte dall'angolo in alto a sinistra */
 .logo-pattern {
   display: block;
   width: 250px;
@@ -31,8 +31,8 @@
   transform-origin: 0 0;
 }
 
-/* ::before e ::after = due strati in più, sopra e sotto il quadrato, con la stessa sfumatura.
-   mask = "maschera": lascia visibile solo una scacchiera, poi il filtro la deforma */
+/* Due strati in più, sopra e sotto il quadrato, con la stessa sfumatura.
+   La maschera lascia visibile solo una scacchiera, poi il filtro la deforma */
 .logo-pattern::before,
 /* Secondo strato: deformazione in orizzontale, con la scacchiera al contrario */
 .logo-pattern::after {

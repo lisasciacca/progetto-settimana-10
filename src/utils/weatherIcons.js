@@ -17,8 +17,8 @@ import nebbiaNotte from '../assets/icons/fog-night.svg'
 import albaIcona from '../assets/icons/sunrise.svg'
 import tramontoIcona from '../assets/icons/sunset.svg'
 
-// ICONE_PER_CODICE = "icone per codice": a ogni codice di OpenWeatherMap (es. "01d" = sereno di giorno, "10n" = pioggia di notte)
-// associa l'immagine giusta. La "d" finale = giorno, la "n" = notte
+// A ogni codice di OpenWeatherMap (es. "01d" = sereno di giorno, "10n" = pioggia di notte)
+// associa l'immagine giusta. La "d" finale è il giorno, la "n" la notte
 const ICONE_PER_CODICE = {
   '01d': serenoGiorno,
   '01n': serenoNotte,
@@ -41,7 +41,7 @@ const ICONE_PER_CODICE = {
 }
 
 // Dal codice dell'icona di OpenWeatherMap restituisce l'immagine da mostrare.
-// ?? nuvoloso = se il codice non è nell'elenco usa l'icona "nuvoloso"
+// Se il codice non è nell'elenco usa l'icona "nuvoloso"
 export function ottieniIconaMeteo(codiceIcona) {
   return ICONE_PER_CODICE[codiceIcona] ?? nuvoloso
 }

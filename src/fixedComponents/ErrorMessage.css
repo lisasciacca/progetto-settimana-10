@@ -1,8 +1,7 @@
 /* Sfondo d'errore: foto satellitare con un velo scuro (50%, come quello delle città) per far leggere il testo */
 
-/* background = sfondo: prima il velo scuro (linear-gradient con colore semitrasparente),
-   sotto la foto (url), centrata e che copre tutto (cover), senza ripetersi (no-repeat).
-   L'altezza non si scrive qui: la sezione riempie lo spazio sotto l'intestazione con la classe flex-grow-1 */
+/* Prima il velo scuro (un colore semitrasparente), sotto la foto, centrata e che copre tutto senza ripetersi.
+   L'altezza non si scrive qui: la sezione riempie lo spazio sotto l'intestazione */
 .error-message {
   background:
     linear-gradient(oklch(0.15 0.02 250 / 0.5), oklch(0.15 0.02 250 / 0.5)),
@@ -10,7 +9,7 @@
 }
 
 /* Pulsante di vetro, uguale a quello della barra di ricerca: sfondo bianco al 20%, bordo e testo bianchi;
-   al passaggio del mouse (hover) e con la tastiera (focus-visible) si schiarisce */
+   al passaggio del mouse e con la tastiera si schiarisce */
 .pulsante-vetro {
   padding: 0.4rem 1rem;
   background: oklch(1 0 0 / 0.2);

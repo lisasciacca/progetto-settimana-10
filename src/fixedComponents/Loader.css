@@ -1,26 +1,26 @@
 /* Loader: sole con i raggi che girano lentamente */
 
-/* rays = "raggi": colore, punto attorno a cui girano (il centro) e animazione di 6 secondi che si ripete sempre */
+/* Raggi: colore, punto attorno a cui girano (il centro) e animazione di 6 secondi che si ripete sempre */
 .loader-rays {
   stroke: oklch(0.77 0.16 70);
   transform-origin: 50px 50px;
   animation: loader-spin 6s linear infinite;
 }
 
-/* disc = "disco": il cerchio al centro, riempimento (fill) più chiaro e bordo (stroke) come i raggi */
+/* Disco: il cerchio al centro, riempimento più chiaro e bordo come i raggi */
 .loader-disc {
   fill: oklch(0.87 0.12 82);
   stroke: oklch(0.77 0.16 70);
 }
 
-/* spin = "giro": l'animazione ruota il sole fino a 360 gradi, cioè un giro completo */
+/* L'animazione ruota il sole fino a 360 gradi, cioè un giro completo */
 @keyframes loader-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-/* Chi preferisce meno movimento (reduced motion = "movimento ridotto") vede il sole fermo */
+/* Chi preferisce meno movimento vede il sole fermo */
 @media (prefers-reduced-motion: reduce) {
   .loader-rays {
     animation: none;

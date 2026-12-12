@@ -1,6 +1,6 @@
-// useEffect = "usa effetto"; lazy = "pigro": carica un componente solo quando serve; Suspense = "in attesa": mostra un segnaposto mentre il componente arriva
+// Effetto, stato, caricamento di un componente solo quando serve e segnaposto da mostrare mentre il componente arriva
 import { Suspense, lazy, useEffect, useState } from 'react'
-// useParams = legge il nome dall'indirizzo; useSearchParams = "usa i parametri di ricerca": legge la parte dopo il "?" (es. ?paese=IT)
+// Leggono il nome dall'indirizzo e la parte dopo il "?" (es. ?paese=IT)
 import { useParams, useSearchParams } from 'react-router-dom'
 import useWeather from '../hooks/useWeather.js'
 import Loader from '../fixedComponents/Loader.jsx'
@@ -25,33 +25,33 @@ import {
 } from '../utils/forecast.js'
 
 // Pagina di dettaglio della città: mentre carica mostra il sole, se c'è un problema l'errore, altrimenti tutte le sezioni del meteo.
-// defaultCity = "città predefinita": si usa sulla pagina iniziale, dove l'indirizzo non ha il nome
-// aggiungiRicerca = la funzione che salva la città tra le ricerche recenti
+// La città predefinita si usa sulla pagina iniziale, dove l'indirizzo non ha il nome;
+// la funzione per aggiungere la ricerca salva la città tra le ricerche recenti
 function CityPage({ defaultCity, aggiungiRicerca }) {
-  // nome = la parte variabile dell'indirizzo /citta/:nome (es. "Milano")
+  // La parte variabile dell'indirizzo /citta/:nome (es. "Milano")
   const { nome } = useParams()
-  // cityName =  quello dell'indirizzo, oppure quella predefinita se manca
+  // Il nome dell'indirizzo, oppure quello predefinito se manca
   const cityName = nome ?? defaultCity
-  // status = "stato" del caricamento, weatherData = "dati meteo" (valgono null finché non arrivano)
-  // parametri = quello che c'è dopo il "?" nell'indirizzo; arrivano dai suggerimenti della barra di ricerca (paese e coordinate)
+  // Lo stato del caricamento e i dati meteo (valgono null finché non arrivano).
+  // Quello che c'è dopo il "?" nell'indirizzo arriva dai suggerimenti della barra di ricerca (paese e coordinate)
   const [parametri] = useSearchParams()
   const { status, weatherData } = useWeather(cityName, parametri.get('paese'), parametri.get('lat'), parametri.get('lon'))
 
-  // selezione = il giorno scelto cliccando una card: { chiaveCitta, date }. date è null per "Oggi".
-  // chiaveCitta = nome e coordinate della città: se cambia la città, la scelta non vale più e si torna a "Oggi" (senza bisogno di un effetto)
+  // Il giorno scelto cliccando una card, con la città a cui si riferisce (nome e coordinate); la data è null per "Oggi".
+  // Se cambia la città, la scelta non vale più e si torna a "Oggi" (senza bisogno di un effetto)
   const [selezione, setSelezione] = useState({ chiaveCitta: null, date: null })
   const chiaveCitta = `${cityName}|${parametri.get('lat') ?? ''}|${parametri.get('lon') ?? ''}`
   const giornoSelezionato = selezione.chiaveCitta === chiaveCitta ? selezione.date : null
 
-  // selezionaGiorno = "seleziona il giorno": salva il giorno scelto e porta la pagina in alto, dove si vedono i dati che cambiano.
-  // Se chi usa il sito ha scelto "meno animazioni" (prefers-reduced-motion) lo scorrimento è immediato
+  // Salva il giorno scelto e porta la pagina in alto, dove si vedono i dati che cambiano.
+  // Se chi usa il sito ha scelto "meno animazioni" lo scorrimento è immediato
   function selezionaGiorno(date) {
     setSelezione({ chiaveCitta, date })
     const menoAnimazioni = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: menoAnimazioni ? 'auto' : 'smooth' })
   }
 
-  // useEffect = "usa effetto": quando il caricamento è riuscito ('success') salva la città tra le ricerche recenti.
+  // Quando il caricamento è riuscito salva la città tra le ricerche recenti.
   // Le città inesistenti non arrivano mai qui, quindi non vengono salvate
   useEffect(() => {
     if (status === 'success') {
@@ -59,26 +59,25 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
     }
   }, [status, weatherData, aggiungiRicerca])
 
-  // 'loading' = "in caricamento": mostra il sole che gira
+  // In caricamento: mostra il sole che gira
   if (status === 'loading') {
     return <Loader />
   }
 
-  // 'notfound' = "non trovata": la città non esiste
+  // La città non esiste
   if (status === 'notfound') {
     return <ErrorMessage message="Non abbiamo trovato questa città" />
   }
 
-  // 'error' = "errore": problema di rete o dell'API
+  // Problema di rete o dell'API
   if (status === 'error') {
     return <ErrorMessage message="Qualcosa è andato storto, riprova tra poco" />
   }
 
-  // airQualityIndex = "indice di qualità dell'aria" (da 1 a 5); "?." e "?? null" danno null se manca
+  // L'indice di qualità dell'aria (da 1 a 5): vale null se manca
   const airQualityIndex = weatherData.airQuality?.list[0].main.aqi ?? null
 
-  // giornoOggi = la card "Oggi"; prossimiGiorni = i 4 giorni completi;
-  // giornoScelto = il giorno cliccato (oppure undefined se è scelto "Oggi", che non è tra i prossimi giorni)
+  // La card "Oggi", i 4 giorni completi e il giorno cliccato (undefined se è scelto "Oggi", che non è tra i prossimi giorni)
   const giornoOggi = ottieniGiornoOggi(weatherData.previsioniApi, weatherData.currentWeather)
   const prossimiGiorni = ottieniProssimiGiorni(weatherData.previsioniApi)
   const giornoScelto = prossimiGiorni.find((giorno) => giorno.date === giornoSelezionato)
@@ -95,19 +94,18 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
     ? ottieniQualitaAriaGiorno(weatherData.airQualityForecast, weatherData.previsioniApi, giornoScelto.date)
     : airQualityIndex
 
-  // In ordine: lo sfondo, cioè la foto della città ferma dietro a tutta la pagina (alt="" e aria-hidden: è solo decorazione;
-  // se la foto manca si vede la sfumatura azzurra del sito); poi CitySection = "sezione città" (nome, paese, orologio e, in basso,
-  // WeatherSection = "sezione meteo": il meteo di adesso). Poi la parte bassa: flex-grow-1 = riempie lo spazio fino in fondo alla pagina;
-  // d-flex flex-column gap-4 pt-4 = sezioni in colonna con lo stesso spazio tra una e l'altra (gap-4 = 1.5rem) e in alto; text-white = testo bianco.
-  // Dentro: HourlyChart = "grafico orario" (le colonne delle prossime 24 ore),
-  // DetailsList = "elenco dei dettagli", Forecast = "previsioni" dei prossimi giorni (i 4 giorni completi),
-  // Footer = "piè di pagina" (credito della foto e nome)
+  // In ordine: lo sfondo, cioè la foto della città ferma dietro a tutta la pagina (ignorata dai lettori di schermo: è solo decorazione;
+  // se la foto manca si vede la sfumatura azzurra del sito); poi la sezione in alto della città (nome, paese, orologio e, in basso,
+  // il meteo di adesso). Poi la parte bassa: riempie lo spazio fino in fondo alla pagina, con le sezioni in colonna,
+  // lo stesso spazio tra una e l'altra e il testo bianco.
+  // Dentro: il grafico orario (le colonne delle prossime 24 ore), l'elenco dei dettagli,
+  // le previsioni dei prossimi giorni (i 4 giorni completi) e il piè di pagina (credito della foto e nome)
   return (
     <>
       <div className="sfondo-citta" aria-hidden="true">
-        {/* srcSet = "elenco delle immagini": la versione piccola (640w = larga 640 px) e quella grande (1280w), il browser sceglie;
-            sizes = "dimensioni": sugli schermi stretti (fino a 600px) conta come se l'immagine fosse larga 340px, così sul telefono sceglie la piccola;
-            fetchPriority="high" = scaricala per prima; decoding="async" = la decodifica non blocca la pagina */}
+        {/* Le immagini disponibili: la versione piccola (larga 640 px) e quella grande (1280 px), il browser sceglie;
+            sugli schermi stretti (fino a 600px) conta come se l'immagine fosse larga 340px, così sul telefono sceglie la piccola;
+            la foto si scarica per prima e la decodifica non blocca la pagina */}
         {weatherData.cityPhoto && (
           <img
             src={weatherData.cityPhoto.url}
@@ -127,7 +125,7 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
         <WeatherSection currentWeather={meteoMostrato} />
       </CitySection>
       <div className="d-flex flex-column gap-4 pt-4 text-white flex-grow-1">
-        {/* Suspense: finché il grafico non è arrivato mostra un riquadro vuoto alto uguale, così le sezioni sotto non saltano */}
+        {/* Finché il grafico non è arrivato mostra un riquadro vuoto alto uguale, così le sezioni sotto non saltano */}
         <Suspense fallback={<div className="contenuto-centrato" style={{ minHeight: '17rem' }} />}>
           <HourlyChart colonne={colonneOrarie} titolo={giornoScelto ? 'Ore del giorno' : 'Prossime ore'} />
         </Suspense>

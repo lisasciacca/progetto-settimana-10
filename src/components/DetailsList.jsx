@@ -1,14 +1,14 @@
 // Stile dell'elenco (le due colonne)
 import './DetailsList.css'
 
-// NOMI_DIREZIONI = le 8 direzioni da cui può soffiare il vento, in ordine, ogni 45 gradi (0° = Nord, 90° = Est...)
+// Le 8 direzioni da cui può soffiare il vento, in ordine, ogni 45 gradi (0° = Nord, 90° = Est...)
 const NOMI_DIREZIONI = ['Nord', 'Nord-Est', 'Est', 'Sud-Est', 'Sud', 'Sud-Ovest', 'Ovest', 'Nord-Ovest']
 
-// NOMI_QUALITA_ARIA = i nomi dell'indice di qualità dell'aria: l'indice 1 è "Buona", il 5 è "Pessima".
+// I nomi dell'indice di qualità dell'aria: l'indice 1 è "Buona", il 5 è "Pessima".
 // Il primo posto è vuoto perché l'indice parte da 1 e le posizioni dell'elenco partono da 0
 const NOMI_QUALITA_ARIA = ['', 'Buona', 'Discreta', 'Moderata', 'Scadente', 'Pessima']
 
-// ICONE = i disegni delle icone (da Bootstrap Icons, licenza MIT). Ogni icona è fatta di una o più linee (path).
+// I disegni delle icone (da Bootstrap Icons, licenza MIT). Ogni icona è fatta di una o più linee.
 // Il nome a sinistra (es. "vento") è quello che si usa in Riga
 const ICONE = {
   // wind
@@ -52,8 +52,8 @@ const ICONE = {
   ),
 }
 
-// Un'icona: svg = disegno; viewBox = la misura del disegno originale (16 x 16), width/height = la misura a schermo;
-// fill="currentColor" = prende il colore del testo; aria-hidden = i lettori di schermo la ignorano (c'è già il testo)
+// Un'icona: il disegno originale misura 16 x 16 e a schermo 20 x 20; prende il colore del testo;
+// i lettori di schermo la ignorano (c'è già il testo)
 function Icona({ nome }) {
   return (
     <svg
@@ -69,10 +69,9 @@ function Icona({ nome }) {
 }
 
 // Una riga dell'elenco: a sinistra icona ed etichetta, a destra il valore.
-// icona = nome dell'icona, etichetta = cosa misura (es. "Vento"), valore = il dato (es. "11 km/h")
+// Il nome dell'icona, cosa misura (es. "Vento") e il dato (es. "11 km/h")
 function Riga({ icona, etichetta, valore }) {
-  // d-flex justify-content-between = uno a sinistra e uno a destra; align-items-center = allineati in verticale;
-  // gap-3 = spazio minimo tra i due; py-2 = spazio sopra e sotto
+  // Uno a sinistra e uno a destra, allineati in verticale, con uno spazio minimo tra i due e spazio sopra e sotto
   return (
     <li className="d-flex justify-content-between align-items-center gap-3 py-2">
       <span className="d-flex align-items-center gap-2">
@@ -85,23 +84,21 @@ function Riga({ icona, etichetta, valore }) {
 }
 
 // Elenco dei dettagli del meteo di adesso su due colonne: vento, umidità, pressione, visibilità, nuvolosità, qualità dell'aria.
-// currentWeather = "meteo attuale", airQualityIndex = "indice di qualità dell'aria" (da 1 a 5, oppure null se manca)
+// Il meteo di adesso e l'indice di qualità dell'aria (da 1 a 5, oppure null se manca)
 function DetailsList({ currentWeather, airQualityIndex }) {
-  // main = umidità e pressione; wind = vento; clouds = nuvole; visibility = visibilità (in metri)
+  // Umidità e pressione, vento, nuvole e visibilità (in metri)
   const { main, wind, clouds, visibility } = currentWeather
 
   // La velocità arriva in metri al secondo: x 3,6 diventa km/h (es. 5 m/s x 3,6 = 18 km/h)
   const ventoKmh = Math.round(wind.speed * 3.6)
-  // wind.deg = da dove soffia il vento, in gradi (es. 315). Diviso 45 dà la posizione nell'elenco (315 / 45 = 7).
-  // % 8 = "resto della divisione per 8": 360° (= 8) torna a 0, cioè Nord
+  // Da dove soffia il vento, in gradi (es. 315). Diviso 45 dà la posizione nell'elenco (315 / 45 = 7).
+  // Il resto della divisione per 8 fa tornare 360° (= 8) a 0, cioè Nord
   const direzioneVento = NOMI_DIREZIONI[Math.round(wind.deg / 45) % 8]
   // La visibilità arriva in metri: diviso 1000 diventa km (es. 10000 m = 10 km)
   const visibilitaKm = Math.round(visibility / 1000)
 
-  // section = sezione con il titolo (h2 h4 = stesso stile degli altri titoli); contenuto-centrato = largo l'85% e centrato (vedi index.css).
-  // ul = elenco (list-unstyled = senza puntini); details-list = le due colonne, nel file CSS;
-  // vetro rounded-4 = riquadro di vetro scuro con angoli arrotondati, come le altre card;
-  // px-4 py-2 = spazio interno; m-0 = senza margini
+  // Il titolo ha lo stesso stile degli altri e la sezione è larga come il resto della pagina (vedi index.css).
+  // L'elenco è senza puntini e su due colonne (nel file CSS), in un riquadro di vetro scuro con angoli arrotondati, come le altre card
   return (
     <section className="contenuto-centrato">
       <h2 className="h4 titolo-con-ombra">Dettagli</h2>
@@ -111,7 +108,7 @@ function DetailsList({ currentWeather, airQualityIndex }) {
         <Riga icona="pressione" etichetta="Pressione" valore={`${main.pressure} hPa`} />
         <Riga icona="visibilita" etichetta="Visibilità" valore={`${visibilitaKm} km`} />
         <Riga icona="nuvolosita" etichetta="Nuvolosità" valore={`${clouds.all}%`} />
-        {/* La riga della qualità dell'aria si mostra solo se il dato c'è ("&&" = "e": se è null non mostra niente) */}
+        {/* La riga della qualità dell'aria si mostra solo se il dato c'è: se è null non mostra niente */}
         {airQualityIndex && (
           <Riga icona="aria" etichetta="Qualità dell'aria" valore={NOMI_QUALITA_ARIA[airQualityIndex]} />
         )}

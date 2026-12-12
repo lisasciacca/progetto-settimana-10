@@ -8,25 +8,25 @@ import { getAirQuality, getAirQualityForecast, getCityPhoto, ottieniCoordinate, 
 // oppure 'error' (errore di rete o dell'API). weatherData contiene { city, currentWeather, previsioniApi, airQuality, airQualityForecast, cityPhoto }
 // quando status è 'success', altrimenti è null.
 function useWeather(cityName, paese, latitudine, longitudine) {
-  // weatherState = "stato del meteo"; setWeatherState è la funzione che lo cambia.
+  // Lo stato del meteo e la funzione che lo cambia.
   // Salva anche il nome della città a cui si riferisce: se è diverso da quello richiesto ora,
   // i dati sono vecchi e stiamo ancora caricando la nuova città.
-  // chiave = "chiave": nome e coordinate insieme, così due città con lo stesso nome ma coordinate diverse sono diverse
+  // La chiave è nome e coordinate insieme, così due città con lo stesso nome ma coordinate diverse sono diverse
   const chiave = `${cityName}|${latitudine ?? ''}|${longitudine ?? ''}`
   const [weatherState, setWeatherState] = useState({ chiave: null, status: 'loading', weatherData: null })
 
   // Questo codice parte quando cityName cambia
   useEffect(() => {
-    // isOutdated = "è obsoleta": diventa true quando la città cambia,
+    // Diventa true quando la città cambia:
     // serve a ignorare le risposte di una ricerca ormai vecchia
     let isOutdated = false
 
-    // loadCity = "carica la città"
+    // Carica la città
     async function loadCity() {
-      // try = "prova": se qualcosa va storto, il codice salta al catch più in basso
+      // Se qualcosa va storto, il codice salta alla gestione dell'errore più in basso
       try {
         // Se ci sono le coordinate (scelta da un suggerimento) le usa; altrimenti cerca la città per nome e ottiene nome e coordinate
-        // (await = aspetta la risposta). Number = "numero": trasforma il testo dell'indirizzo in numero
+        // (aspetta la risposta). Trasforma il testo dell'indirizzo in numero
         const city =
           latitudine && longitudine
             ? { name: cityName, latitude: Number(latitudine), longitude: Number(longitudine), country: paese }
@@ -40,7 +40,7 @@ function useWeather(cityName, paese, latitudine, longitudine) {
 
         // Meteo attuale e previsioni sono indispensabili: se falliscono si va in errore.
         // La qualità dell'aria (di adesso e le previsioni dei prossimi giorni) è facoltativa: se fallisce vale null e la pagina funziona lo stesso.
-        // Promise.all = "tutte le promesse": fa le 4 richieste insieme e aspetta che finiscano tutte.
+        // Fa le 4 richieste insieme e aspetta che finiscano tutte.
         // La foto NON si aspetta qui: la pagina compare subito e la foto arriva dopo (vedi più sotto)
         const [currentWeather, previsioniApi, airQuality, airQualityForecast] = await Promise.all([
           getCurrentWeather(city.latitude, city.longitude),
@@ -49,7 +49,7 @@ function useWeather(cityName, paese, latitudine, longitudine) {
           getAirQualityForecast(city.latitude, city.longitude).catch(() => null),
         ])
 
-        // Se la città non è cambiata nel frattempo, salva i dati con stato 'success' (successo), per ora senza foto (cityPhoto: null)
+        // Se la città non è cambiata nel frattempo, salva i dati con stato 'success', per ora senza foto (cityPhoto: null)
         if (!isOutdated) {
           setWeatherState({
             chiave,
@@ -59,7 +59,7 @@ function useWeather(cityName, paese, latitudine, longitudine) {
         }
 
         // Foto della città: facoltativa, si cerca dopo aver mostrato la pagina; se fallisce resta null.
-        // cityPhoto = "foto della città"; quando arriva si aggiunge ai dati, ma solo se siamo ancora sulla stessa città
+        // Quando arriva si aggiunge ai dati, ma solo se siamo ancora sulla stessa città
         const cityPhoto = await getCityPhoto(city.name, city.country).catch(() => null)
         if (!isOutdated && cityPhoto) {
           setWeatherState((statoPrecedente) =>
