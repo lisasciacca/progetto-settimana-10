@@ -23,12 +23,16 @@ function Header({ ricercheRecenti }) {
         <Link to="/" className="text-decoration-none text-white">
           <span className="header-nome text-uppercase">Skyline</span>
         </Link>
-        {/* Le pill: ms-auto = "margine a sinistra automatico", le spinge a destra, accanto alla barra di ricerca */}
-        <div className="ms-auto">
-          <RecentSearches ricercheRecenti={ricercheRecenti} />
+        {/* header-destra (stile in Header.css) = pill e barra di ricerca insieme, a destra: se non c'è posto accanto al nome
+            vanno a capo come un unico blocco, sempre allineato a destra. Su mobile il contenitore "sparisce" e gli elementi si dispongono da soli */}
+        <div className="header-destra">
+          {/* Le pill: header-pills = su mobile vanno in una riga a parte, in fondo all'header */}
+          <div className="header-pills">
+            <RecentSearches ricercheRecenti={ricercheRecenti} />
+          </div>
+          {/* La barra di ricerca */}
+          <SearchBar />
         </div>
-        {/* La barra di ricerca */}
-        <SearchBar />
       </div>
     </header>
   )

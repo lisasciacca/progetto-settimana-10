@@ -128,8 +128,8 @@ function SearchBar() {
   }
 
   return (
-    // position-relative = il menu dei suggerimenti si posiziona rispetto a questo modulo
-    <form className="d-flex position-relative" role="search" onSubmit={gestisciInvio} onBlur={gestisciUscita}>
+    // position-relative = il menu dei suggerimenti si posiziona rispetto a questo modulo; ricerca-modulo = su mobile sta a destra (stile in Header.css)
+    <form className="ricerca-modulo d-flex position-relative" role="search" onSubmit={gestisciInvio} onBlur={gestisciUscita}>
       {/* label = "etichetta": nascosta alla vista, letta dai lettori di schermo */}
       <label htmlFor="ricerca-citta" className="visually-hidden">
         Cerca una città
@@ -157,9 +157,13 @@ function SearchBar() {
         }}
         onKeyDown={gestisciTasti}
       />
-      {/* Pulsante che invia il modulo: ricerca-pulsante = pulsante di vetro (stile nel file Header.css) */}
-      <button type="submit" className="ricerca-pulsante rounded-pill">
-        Cerca
+      {/* Pulsante che invia il modulo: ricerca-pulsante = pulsante di vetro (stile nel file Header.css).
+          Dentro c'è la lente d'ingrandimento (icona di Bootstrap Icons): aria-label = "etichetta" letta dai lettori di schermo,
+          perché senza testo non saprebbero cos'è; aria-hidden = l'icona in sé viene ignorata; fill="currentColor" = prende il colore del testo */}
+      <button type="submit" className="ricerca-pulsante rounded-pill" aria-label="Cerca">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+        </svg>
       </button>
       {/* Elenco dei suggerimenti: compare sotto il campo solo se ci sono città trovate.
           onMouseDown con preventDefault = cliccando una voce il campo non perde il focus, così il click funziona */}

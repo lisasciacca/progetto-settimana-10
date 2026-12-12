@@ -17,9 +17,11 @@
 }
 
 /* Campo di ricerca di vetro: sfondo bianco molto trasparente, bordo sottile chiaro, testo bianco e sfocatura.
-   padding = spazio interno; ::placeholder = il testo di esempio, bianco un po' più tenue */
+   width = larghezza, piccola; font-size = dimensione del testo; padding = spazio interno; ::placeholder = il testo di esempio, bianco un po' più tenue */
 .ricerca-campo {
-  padding: 0.4rem 1rem;
+  width: 11rem;
+  padding: 0.25rem 0.85rem;
+  font-size: 0.9rem;
   background: oklch(1 0 0 / 0.14);
   border: 0.5px solid oklch(1 0 0 / 0.45);
   color: white;
@@ -45,7 +47,9 @@
 /* Pulsante di vetro: sfondo bianco al 20%, bordo e testo bianchi; al passaggio del mouse (hover) e con la tastiera (focus-visible)
    si schiarisce */
 .ricerca-pulsante {
-  padding: 0.4rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
   background: oklch(1 0 0 / 0.2);
   border: 0.5px solid oklch(1 0 0 / 0.6);
   color: white;
@@ -86,4 +90,33 @@
 .ricerca-suggerimento:hover,
 .ricerca-suggerimento[aria-selected='true'] {
   background: oklch(1 0 0 / 0.2);
+}
+
+/* Pill e barra di ricerca insieme, a destra: margin-left: auto = "margine a sinistra automatico", li spinge a destra;
+   flex-wrap = se non ci stanno accanto vanno a capo; justify-content: flex-end = allineati a destra; gap = spazio tra gli elementi */
+.header-destra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+/* Su mobile (sotto i 768px): display: contents = "il contenitore non conta", pill e barra si dispongono direttamente nell'header.
+   Le pill vanno in una riga a parte, in fondo (order: 1 = "ordine 1", dopo gli altri elementi che hanno ordine 0;
+   width: 100% = riga intera); la barra di ricerca va a destra, sulla stessa riga del nome */
+@media (max-width: 767.98px) {
+  .header-destra {
+    display: contents;
+  }
+
+  .header-pills {
+    order: 1;
+    width: 100%;
+  }
+
+  .ricerca-modulo {
+    margin-left: auto;
+  }
 }
