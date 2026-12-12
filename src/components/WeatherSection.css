@@ -6,3 +6,8 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
+
+/* Min, Max e Percepita: bianco un po' più tenue della temperatura (colore, non trasparenza del testo) */
+.weather-bar-stat {
+  color: oklch(1 0 0 / 0.8);
+}

@@ -6,9 +6,10 @@
   background: linear-gradient(oklch(0.75 0.1 235), oklch(0.5 0.12 250));
 }
 
-/* Velo scuro: sfumatura trasparente, più scura in basso dove c'è il testo */
+/* Velo scuro: sfumatura trasparente, più scura in alto (sotto l'header e il nome) e in basso (dietro la barra del meteo),
+   più leggera nel mezzo così la foto si vede */
 .city-section-veil {
-  background: linear-gradient(oklch(0.15 0.02 250 / 0.1), oklch(0.15 0.02 250 / 0.6));
+  background: linear-gradient(oklch(0.15 0.02 250 / 0.35), oklch(0.15 0.02 250 / 0.1) 40%, oklch(0.15 0.02 250 / 0.6));
 }
 
 /* Spazio in alto: la foto parte dal bordo della pagina e l'header ci sta sopra, quindi serve spazio per non coprire l'orologio.

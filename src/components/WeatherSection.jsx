@@ -30,11 +30,11 @@ function WeatherSection({ currentWeather }) {
           è già scritta qui accanto e lo screen reader non deve leggerla due volte */}
       <img src={ottieniIconaMeteo(icon)} alt="" width="64" height="64" />
       {/* Temperatura attuale in grande */}
-      <p className="display-5 fw-semibold m-0">{temperatura}°</p>
+      <p className="display-4 fw-normal m-0">{temperatura}°</p>
       {/* Descrizione del tempo */}
       <p className="fs-5 m-0">{descrizioneMaiuscola}</p>
       {/* Minima, massima e percepita di oggi; ms-auto = "margine a sinistra automatico", le spinge a destra */}
-      <p className="ms-auto m-0">
+      <p className="weather-bar-stat ms-auto m-0">
         Min {temperaturaMinima}° · Max {temperaturaMassima}° · Percepita {temperaturaPercepita}°
       </p>
     </section>

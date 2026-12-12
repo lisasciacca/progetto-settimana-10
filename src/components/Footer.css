@@ -4,3 +4,8 @@
 .footer-line {
   border-top: 1px solid color-mix(in oklab, currentColor 40%, transparent);
 }
+
+/* Al passaggio del mouse i link del footer si sottolineano (!important perché la classe text-decoration-none di Bootstrap lo è) */
+.footer-line a:hover {
+  text-decoration: underline !important;
+}

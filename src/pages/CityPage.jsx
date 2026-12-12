@@ -57,7 +57,8 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
 
   // In ordine: CitySection = "sezione città" (foto, nome, paese, orologio e, in basso, WeatherSection = "sezione meteo": il meteo di adesso).
   // Poi la parte bassa, con sfondo e testo scelti dal tempo (classe city-page--TIPO-MOMENTO, nel file CSS);
-  // flex-grow-1 = riempie lo spazio fino in fondo alla pagina. Dentro: HourlyChart = "grafico orario" (le colonne delle prossime 24 ore),
+  // flex-grow-1 = riempie lo spazio fino in fondo alla pagina; d-flex flex-column gap-4 pt-4 = sezioni in colonna con lo stesso spazio
+  // tra una e l'altra (gap-4 = 1.5rem) e lo stesso spazio in alto. Dentro: HourlyChart = "grafico orario" (le colonne delle prossime 24 ore),
   // DetailsList = "elenco dei dettagli", Forecast = "previsioni" dei prossimi giorni (i 4 giorni completi),
   // Footer = "piè di pagina" (credito della foto e nome)
   return (
@@ -65,7 +66,7 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
       <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto}>
         <WeatherSection currentWeather={weatherData.currentWeather} />
       </CitySection>
-      <div className={`city-page city-page--${tipo}-${momento} flex-grow-1`}>
+      <div className={`city-page city-page--${tipo}-${momento} d-flex flex-column gap-4 pt-4 flex-grow-1`}>
         <HourlyChart colonne={ottieniColonneOrarie(weatherData.previsioniApi, weatherData.currentWeather)} />
         <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
         <Forecast nextDays={ottieniProssimiGiorni(weatherData.previsioniApi)} />

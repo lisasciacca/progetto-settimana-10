@@ -7,7 +7,7 @@ function Forecast({ nextDays }) {
   // section = sezione; row = riga di Bootstrap; row-cols-1 = 1 card per riga sul telefono, row-cols-md-4 = 4 affiancate
   // dal tablet in su; g-3 = spazio tra le card
   return (
-    <section className="contenuto-centrato pb-4">
+    <section className="contenuto-centrato">
       <h2 className="h4">Prossimi giorni</h2>
       <div className="row row-cols-1 row-cols-md-4 g-3">
         {nextDays.map((day) => {
@@ -28,7 +28,7 @@ function Forecast({ nextDays }) {
           // key = "chiave": serve a React per riconoscere ogni card; la data è unica per ogni giorno
           return (
             <div className="col" key={day.date}>
-              <article className="card h-100 text-center p-3">
+              <article className="card h-100 text-center shadow-sm p-3">
                 <h3 className="h6 text-capitalize">{etichettaGiorno}</h3>
                 <img
                   src={ottieniIconaMeteo(day.icon)}

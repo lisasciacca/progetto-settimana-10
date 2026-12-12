@@ -98,20 +98,25 @@ function DetailsList({ currentWeather, airQualityIndex }) {
   // La visibilità arriva in metri: diviso 1000 diventa km (es. 10000 m = 10 km)
   const visibilitaKm = Math.round(visibility / 1000)
 
-  // ul = elenco (list-unstyled = senza puntini); details-list = le due colonne, nel file CSS; contenuto-centrato = largo l'85% e centrato (vedi index.css);
-  // bg-white rounded-4 = riquadro bianco con gli angoli arrotondati, come le altre card; px-4 py-2 = spazio interno; mb-4 = spazio sotto
+  // section = sezione con il titolo (h2 h4 = stesso stile degli altri titoli); contenuto-centrato = largo l'85% e centrato (vedi index.css).
+  // ul = elenco (list-unstyled = senza puntini); details-list = le due colonne, nel file CSS;
+  // bg-white rounded-4 shadow-sm = riquadro bianco con angoli arrotondati e ombra leggera, come le altre card;
+  // px-4 py-2 = spazio interno; m-0 = senza margini
   return (
-    <ul className="details-list list-unstyled contenuto-centrato bg-white rounded-4 px-4 py-2 mb-4">
-      <Riga icona="vento" etichetta="Vento" valore={`${ventoKmh} km/h da ${direzioneVento}`} />
-      <Riga icona="umidita" etichetta="Umidità" valore={`${main.humidity}%`} />
-      <Riga icona="pressione" etichetta="Pressione" valore={`${main.pressure} hPa`} />
-      <Riga icona="visibilita" etichetta="Visibilità" valore={`${visibilitaKm} km`} />
-      <Riga icona="nuvolosita" etichetta="Nuvolosità" valore={`${clouds.all}%`} />
-      {/* La riga della qualità dell'aria si mostra solo se il dato c'è ("&&" = "e": se è null non mostra niente) */}
-      {airQualityIndex && (
-        <Riga icona="aria" etichetta="Qualità dell'aria" valore={NOMI_QUALITA_ARIA[airQualityIndex]} />
-      )}
-    </ul>
+    <section className="contenuto-centrato">
+      <h2 className="h4">Dettagli</h2>
+      <ul className="details-list list-unstyled bg-white rounded-4 shadow-sm px-4 py-2 m-0">
+        <Riga icona="vento" etichetta="Vento" valore={`${ventoKmh} km/h da ${direzioneVento}`} />
+        <Riga icona="umidita" etichetta="Umidità" valore={`${main.humidity}%`} />
+        <Riga icona="pressione" etichetta="Pressione" valore={`${main.pressure} hPa`} />
+        <Riga icona="visibilita" etichetta="Visibilità" valore={`${visibilitaKm} km`} />
+        <Riga icona="nuvolosita" etichetta="Nuvolosità" valore={`${clouds.all}%`} />
+        {/* La riga della qualità dell'aria si mostra solo se il dato c'è ("&&" = "e": se è null non mostra niente) */}
+        {airQualityIndex && (
+          <Riga icona="aria" etichetta="Qualità dell'aria" valore={NOMI_QUALITA_ARIA[airQualityIndex]} />
+        )}
+      </ul>
+    </section>
   )
 }
 
