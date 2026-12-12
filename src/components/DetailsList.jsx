@@ -98,9 +98,9 @@ function DetailsList({ currentWeather, airQualityIndex }) {
   // La visibilità arriva in metri: diviso 1000 diventa km (es. 10000 m = 10 km)
   const visibilitaKm = Math.round(visibility / 1000)
 
-  // ul = elenco (list-unstyled = senza puntini); details-list = le due colonne, nel file CSS; px-4 pt-4 = spazio interno
+  // ul = elenco (list-unstyled = senza puntini); details-list = le due colonne, nel file CSS; contenuto-centrato = largo l'85% e centrato (vedi index.css); pt-4 = spazio in alto
   return (
-    <ul className="details-list list-unstyled px-4 pt-4">
+    <ul className="details-list list-unstyled contenuto-centrato pt-4">
       <Riga icona="vento" etichetta="Vento" valore={`${ventoKmh} km/h da ${direzioneVento}`} />
       <Riga icona="umidita" etichetta="Umidità" valore={`${main.humidity}%`} />
       <Riga icona="pressione" etichetta="Pressione" valore={`${main.pressure} hPa`} />

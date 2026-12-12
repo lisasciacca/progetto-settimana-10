@@ -7,7 +7,7 @@ function Forecast({ nextDays }) {
   // section = sezione; row = riga di Bootstrap; row-cols-1 = 1 card per riga sul telefono, row-cols-md-4 = 4 affiancate
   // dal tablet in su; g-3 = spazio tra le card
   return (
-    <section className="px-4 pb-4">
+    <section className="contenuto-centrato pb-4">
       <h2 className="h4">Prossimi giorni</h2>
       <div className="row row-cols-1 row-cols-md-4 g-3">
         {nextDays.map((day) => {

@@ -2,3 +2,10 @@
 :root {
   --bs-body-font-family: 'Outfit', sans-serif;
 }
+
+/* Contenuto centrato: largo l'85% della pagina e al centro. Foto, header e sfondi restano a tutta larghezza,
+   solo i contenuti usano questa classe. width: 85% (e non 85vw) perché vw conta anche la barra di scorrimento e sposterebbe il centro */
+.contenuto-centrato {
+  width: 85%;
+  margin-inline: auto;
+}

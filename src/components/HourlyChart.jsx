@@ -148,7 +148,7 @@ function HourlyChart({ colonne }) {
   // Il testo con "visually-hidden" (nascosto alla vista) dice a voce temperatura e pioggia di ogni colonna.
   // tabIndex=0 = si può raggiungere con la tastiera e scorrere con le frecce della tastiera
   return (
-    <section className="px-4 pt-4 pb-4">
+    <section className="contenuto-centrato pt-4 pb-4">
       <h2 className="h4">Prossime ore</h2>
       <div className="orario position-relative bg-white rounded-4 py-2">
         {puoScorrereIndietro && (

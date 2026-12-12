@@ -6,11 +6,11 @@ import './Footer.css'
 function Footer({ cityPhoto }) {
   // footer = piè di pagina; d-flex = gli elementi uno accanto all'altro, partendo da sinistra;
   // column-gap-4 = spazio tra gli elementi in orizzontale, row-gap-1 = in verticale quando vanno a capo;
-  // flex-wrap = su schermi stretti vanno uno sotto l'altro; mx-4 = stessi margini laterali del resto della pagina;
+  // flex-wrap = su schermi stretti vanno uno sotto l'altro; contenuto-centrato = stessa larghezza e centratura del resto della pagina;
   // text-reset = i link prendono il colore del testo (bianco o scuro, come lo sfondo); text-decoration-none = senza sottolineatura;
   // small = testo piccolo
   return (
-    <footer className="footer-line d-flex flex-wrap align-items-center column-gap-4 row-gap-1 mx-4 py-3 small">
+    <footer className="footer-line d-flex flex-wrap align-items-center column-gap-4 row-gap-1 contenuto-centrato py-3 small">
       {/* Credito della foto (richiesto da Pixabay): si mostra solo se la foto c'è */}
       {cityPhoto && (
         <p className="m-0">

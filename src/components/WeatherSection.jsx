@@ -16,9 +16,9 @@ function WeatherSection({ currentWeather }) {
   const temperaturaPercepita = Math.round(main.feels_like)
 
   // section = sezione; d-flex align-items-center = icona e testi in riga, allineati in verticale;
-  // gap = spazio tra gli elementi; p-4 = spazio interno
+  // gap = spazio tra gli elementi; contenuto-centrato = largo l'85% e centrato (vedi index.css); py-4 = spazio in alto e in basso
   return (
-    <section className="d-flex align-items-center gap-3 p-4">
+    <section className="d-flex align-items-center gap-3 contenuto-centrato py-4">
       {/* Icona del tempo (Meteocons); alt="" = vuoto, perché la descrizione
           è già scritta qui accanto e lo screen reader non deve leggerla due volte */}
       <img src={ottieniIconaMeteo(icon)} alt="" width="100" height="100" />

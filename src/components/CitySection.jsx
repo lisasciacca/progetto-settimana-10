@@ -8,11 +8,11 @@ import Clock from './Clock.jsx'
 function CitySection({ city, cityPhoto }) {
   // section = sezione; position-relative permette di posizionare foto, velo e testi uno sopra l'altro;
   // d-flex flex-column justify-content-end = elementi in colonna, spinti in basso; text-white = testo bianco
-  // px-4 pb-3 = spazio interno: 1.5rem a sinistra e a destra, 1rem in basso. In basso è meno perché sotto le lettere
+  // pb-3 = spazio interno in basso: 1rem. In basso è meno perché sotto le lettere
   // c'è già un po' di spazio vuoto (line-height nel file CSS): così il nome sembra alla stessa distanza dal lato sinistro e dal bordo in basso;
   // lo spazio in alto è nel file CSS, perché l'header sta sopra la foto
   return (
-    <section className="city-section position-relative d-flex flex-column justify-content-end text-white px-4 pb-3">
+    <section className="city-section position-relative d-flex flex-column justify-content-end text-white pb-3">
       {/* Se la foto esiste la mostriamo come sfondo: alt="" perché è solo decorativa;
           object-fit-cover = la foto riempie tutto lo spazio senza deformarsi */}
       {cityPhoto && (
@@ -27,8 +27,9 @@ function CitySection({ city, cityPhoto }) {
 
       {/* Riga in basso: nome della città a sinistra, orologio a destra. d-flex justify-content-between = uno a sinistra e uno a destra;
           align-items-end = allineati in basso; flex-wrap = su schermi stretti l'orologio va sotto il nome;
-          position-relative = sta sopra foto e velo */}
-      <div className="position-relative d-flex flex-wrap justify-content-between align-items-end gap-3">
+          position-relative = sta sopra foto e velo;
+          contenuto-centrato = largo l'85% e centrato (vedi index.css) */}
+      <div className="contenuto-centrato position-relative d-flex flex-wrap justify-content-between align-items-end gap-3">
         {/* Nome della città e paese (es. "Roma, IT") */}
         <h1 className="m-0">
           {city.name}, {city.country}

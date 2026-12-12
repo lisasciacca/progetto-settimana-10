@@ -14,21 +14,24 @@ import './Header.css'
 function Header({ ricercheRecenti }) {
   // header = intestazione; header-glass = lo stile di vetro; position-absolute top-0 start-0 w-100 = sta sopra la pagina,
   // attaccato in alto e largo quanto lo schermo; z-3 = sta davanti alla foto;
-  // d-flex mette gli elementi in riga, align-items-center li allinea in verticale;
-  // flex-wrap = su schermi stretti gli elementi vanno a capo invece di uscire dallo schermo; px/py = spazio interno
+  // py-2 = spazio in alto e in basso. Dentro, il div contenuto-centrato (largo l'85% e centrato, vedi index.css) tiene gli elementi in riga:
+  // d-flex li mette in riga, align-items-center li allinea in verticale;
+  // flex-wrap = su schermi stretti gli elementi vanno a capo invece di uscire dallo schermo
   return (
-    <header className="header-glass position-absolute top-0 start-0 w-100 z-3 d-flex flex-wrap align-items-center gap-3 px-3 py-2">
-      {/* Logo e scritta formano un collegamento alla pagina iniziale ("/") */}
-      <Link to="/" className="d-flex align-items-center gap-2 text-decoration-none text-dark">
-        <Logo size={27} />
-        <span className="fs-4 fw-semibold">Skyline</span>
-      </Link>
-      {/* Le pill: ms-auto = "margine a sinistra automatico", le spinge a destra, accanto alla barra di ricerca */}
-      <div className="ms-auto">
-        <RecentSearches ricercheRecenti={ricercheRecenti} />
+    <header className="header-glass position-absolute top-0 start-0 w-100 z-3 py-2">
+      <div className="contenuto-centrato d-flex flex-wrap align-items-center gap-3">
+        {/* Logo e scritta formano un collegamento alla pagina iniziale ("/") */}
+        <Link to="/" className="d-flex align-items-center gap-2 text-decoration-none text-dark">
+          <Logo size={27} />
+          <span className="fs-4 fw-semibold">Skyline</span>
+        </Link>
+        {/* Le pill: ms-auto = "margine a sinistra automatico", le spinge a destra, accanto alla barra di ricerca */}
+        <div className="ms-auto">
+          <RecentSearches ricercheRecenti={ricercheRecenti} />
+        </div>
+        {/* La barra di ricerca */}
+        <SearchBar />
       </div>
-      {/* La barra di ricerca */}
-      <SearchBar />
     </header>
   )
 }
