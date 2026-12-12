@@ -2,14 +2,18 @@ import { useEffect, useState } from 'react'
 import { getAirQuality, getCityPhoto, ottieniCoordinate, getCurrentWeather, ottieniPrevisioni } from '../services/api.js'
 
 // Carica tutti i dati di una città. Restituisce { status, weatherData } (stato e dati meteo).
+// Se arrivano anche paese, latitudine e longitudine (città scelta dai suggerimenti) usa quelli, così le città con lo stesso nome
+// non si confondono; altrimenti cerca la città per nome.
 // status può essere: 'loading' (caricamento in corso), 'success' (dati pronti), 'notfound' (la città non esiste)
 // oppure 'error' (errore di rete o dell'API). weatherData contiene { city, currentWeather, previsioniApi, airQuality, cityPhoto }
 // quando status è 'success', altrimenti è null.
-function useWeather(cityName) {
+function useWeather(cityName, paese, latitudine, longitudine) {
   // weatherState = "stato del meteo"; setWeatherState è la funzione che lo cambia.
   // Salva anche il nome della città a cui si riferisce: se è diverso da quello richiesto ora,
-  // i dati sono vecchi e stiamo ancora caricando la nuova città
-  const [weatherState, setWeatherState] = useState({ cityName: null, status: 'loading', weatherData: null })
+  // i dati sono vecchi e stiamo ancora caricando la nuova città.
+  // chiave = "chiave": nome e coordinate insieme, così due città con lo stesso nome ma coordinate diverse sono diverse
+  const chiave = `${cityName}|${latitudine ?? ''}|${longitudine ?? ''}`
+  const [weatherState, setWeatherState] = useState({ chiave: null, status: 'loading', weatherData: null })
 
   // Questo codice parte quando cityName cambia
   useEffect(() => {
@@ -21,12 +25,16 @@ function useWeather(cityName) {
     async function loadCity() {
       // try = "prova": se qualcosa va storto, il codice salta al catch più in basso
       try {
-        // Cerca la città per nome e ottiene nome e coordinate (await = aspetta la risposta)
-        const city = await ottieniCoordinate(cityName)
+        // Se ci sono le coordinate (scelta da un suggerimento) le usa; altrimenti cerca la città per nome e ottiene nome e coordinate
+        // (await = aspetta la risposta). Number = "numero": trasforma il testo dell'indirizzo in numero
+        const city =
+          latitudine && longitudine
+            ? { name: cityName, latitude: Number(latitudine), longitude: Number(longitudine), country: paese }
+            : await ottieniCoordinate(cityName)
 
         // Se la città non esiste: salva lo stato 'notfound' ed esce
         if (!city) {
-          if (!isOutdated) setWeatherState({ cityName, status: 'notfound', weatherData: null })
+          if (!isOutdated) setWeatherState({ chiave, status: 'notfound', weatherData: null })
           return
         }
 
@@ -43,13 +51,13 @@ function useWeather(cityName) {
         // Se la città non è cambiata nel frattempo, salva i dati con stato 'success' (successo)
         if (!isOutdated) {
           setWeatherState({
-            cityName,
+            chiave,
             status: 'success',
             weatherData: { city, currentWeather, previsioniApi, airQuality, cityPhoto },
           })
         }
       } catch {
-        if (!isOutdated) setWeatherState({ cityName, status: 'error', weatherData: null })
+        if (!isOutdated) setWeatherState({ chiave, status: 'error', weatherData: null })
       }
     }
 
@@ -60,10 +68,10 @@ function useWeather(cityName) {
     return () => {
       isOutdated = true
     }
-  }, [cityName])
+  }, [chiave, cityName, paese, latitudine, longitudine])
 
   // Se i dati salvati sono di un'altra città, stiamo ancora caricando quella nuova
-  if (weatherState.cityName !== cityName) {
+  if (weatherState.chiave !== chiave) {
     return { status: 'loading', weatherData: null }
   }
 

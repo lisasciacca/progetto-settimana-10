@@ -60,3 +60,30 @@
   outline: 2px solid white;
   outline-offset: 2px;
 }
+
+/* Menu dei suggerimenti sotto la barra di ricerca: sta sotto il campo (top-100 = subito sotto) e largo quanto la barra.
+   Sfondo scuro quasi pieno, perché la sfocatura dentro l'header sfocato non si vedrebbe */
+.ricerca-suggerimenti {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0.4rem 0 0;
+  padding: 0.25rem;
+  background: oklch(0.15 0.02 250 / 0.92);
+  border: 0.5px solid oklch(1 0 0 / 0.3);
+  border-radius: 1rem;
+}
+
+/* Ogni suggerimento; si schiarisce al passaggio del mouse e quando è evidenziato con le frecce (aria-selected) */
+.ricerca-suggerimento {
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.75rem;
+  color: white;
+  cursor: pointer;
+}
+
+.ricerca-suggerimento:hover,
+.ricerca-suggerimento[aria-selected='true'] {
+  background: oklch(1 0 0 / 0.2);
+}

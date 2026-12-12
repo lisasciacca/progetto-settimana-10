@@ -44,6 +44,24 @@ export async function ottieniCoordinate(cityName) {
   }
 }
 
+// Cerca fino a 5 città con quel nome (Geocoding) per i suggerimenti della barra di ricerca.
+// testo = "testo": quello che l'utente ha scritto. Restituisce un elenco di { nome, regione, paese, latitudine, longitudine }
+export async function cercaSuggerimentiCitta(testo) {
+  // elencoCitta = "elenco delle città": quelle trovate (limit=5 = al massimo 5)
+  const elencoCitta = await fetchJson(
+    `${OPENWEATHER_URL}/geo/1.0/direct?q=${encodeURIComponent(testo)}&limit=5&appid=${OPENWEATHER_KEY}`,
+  )
+
+  // map = "trasforma": per ogni città tiene solo i dati che servono (nome in italiano se c'è, regione = state, paese = country)
+  return elencoCitta.map((citta) => ({
+    nome: citta.local_names?.it ?? citta.name,
+    regione: citta.state,
+    paese: citta.country,
+    latitudine: citta.lat,
+    longitudine: citta.lon,
+  }))
+}
+
 // Meteo attuale della località con le coordinate date, in gradi Celsius e in italiano
 export function getCurrentWeather(latitude, longitude) {
   return fetchJson(

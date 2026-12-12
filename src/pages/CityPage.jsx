@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+// useParams = legge il nome dall'indirizzo; useSearchParams = "usa i parametri di ricerca": legge la parte dopo il "?" (es. ?paese=IT)
+import { useParams, useSearchParams } from 'react-router-dom'
 import useWeather from '../hooks/useWeather.js'
 import Loader from '../fixedComponents/Loader.jsx'
 import ErrorMessage from '../fixedComponents/ErrorMessage.jsx'
@@ -22,7 +23,9 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
   // cityName =  quello dell'indirizzo, oppure quella predefinita se manca
   const cityName = nome ?? defaultCity
   // status = "stato" del caricamento, weatherData = "dati meteo" (valgono null finché non arrivano)
-  const { status, weatherData } = useWeather(cityName)
+  // parametri = quello che c'è dopo il "?" nell'indirizzo; arrivano dai suggerimenti della barra di ricerca (paese e coordinate)
+  const [parametri] = useSearchParams()
+  const { status, weatherData } = useWeather(cityName, parametri.get('paese'), parametri.get('lat'), parametri.get('lon'))
 
   // useEffect = "usa effetto": quando il caricamento è riuscito ('success') salva la città tra le ricerche recenti.
   // Le città inesistenti non arrivano mai qui, quindi non vengono salvate
