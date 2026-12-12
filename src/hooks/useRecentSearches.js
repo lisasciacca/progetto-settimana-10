@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react'
 // CHIAVE_STORAGE = il nome con cui l'elenco è salvato nella memoria del browser (localStorage)
 const CHIAVE_STORAGE = 'ricercheRecenti'
 // MAX_RICERCHE = quante città al massimo restano nell'elenco
-const MAX_RICERCHE = 5
+const MAX_RICERCHE = 4
 
 // Legge l'elenco salvato nella memoria del browser. Se non c'è niente (o è rovinato) restituisce un elenco vuoto
 function leggiRicerche() {
