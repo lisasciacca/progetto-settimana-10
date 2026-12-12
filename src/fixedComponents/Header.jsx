@@ -23,9 +23,9 @@ function Header({ ricercheRecenti }) {
         </Link>
         {/* Pill e barra di ricerca insieme, a destra (stile in Header.css): se non c'è posto accanto al nome
             vanno a capo come un unico blocco, sempre allineato a destra. Su mobile il contenitore "sparisce":
-            il nome sta da solo in alto, sotto c'è la barra di ricerca e a destra della barra le pill */}
+            il nome sta da solo in alto, sotto c'è la barra di ricerca e poi le pill */}
         <div className="header-destra">
-          {/* Le pill: su mobile stanno a destra della barra di ricerca e vanno a capo se manca spazio */}
+          {/* Le pill: su mobile stanno in una riga a parte, sotto la barra di ricerca, e vanno a capo se sono tante */}
           <div className="header-pills">
             <RecentSearches ricercheRecenti={ricercheRecenti} />
           </div>

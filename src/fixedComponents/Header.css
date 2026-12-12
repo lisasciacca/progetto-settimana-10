@@ -102,8 +102,8 @@
 }
 
 /* Su mobile (sotto i 768px) il contenitore non conta: nome, barra e pill si dispongono direttamente nell'header.
-   Il nome occupa da solo la prima riga; sotto c'è la barra di ricerca e a destra della barra le pill, che si prendono
-   lo spazio rimasto (almeno 6rem) e vanno a capo; se non c'è nemmeno quello spazio vanno sotto la barra, a tutta larghezza */
+   Il nome occupa da solo la prima riga, sotto c'è la barra di ricerca e le pill hanno una riga tutta per loro, in fondo;
+   se sono tante vanno a capo su più righe */
 @media (max-width: 767.98px) {
   .header-destra {
     display: contents;
@@ -115,7 +115,6 @@
 
   .header-pills {
     order: 1;
-    flex: 1 1 6rem;
-    min-width: 0;
+    flex-basis: 100%;
   }
 }
