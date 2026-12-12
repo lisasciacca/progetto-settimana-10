@@ -2,7 +2,9 @@
 
 Questa repository contiene il codice sorgente di **Skyline**, una web app per consultare il meteo delle città di tutto il mondo, realizzata come progetto d'esame del corso di sviluppo web di Epicode. L'utente cerca una città e viene portato a una pagina di dettaglio con la foto della città, il tempo attuale, le informazioni principali, le previsioni dei prossimi giorni e il prospetto delle prossime ore. La foto della città fa da sfondo a tutta la pagina e le sezioni sono in vetro scuro.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white) ![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?style=flat-square&logo=chartdotjs&logoColor=white) ![OpenWeatherMap API](https://img.shields.io/badge/OpenWeatherMap-API-EB6E4B?style=flat-square) ![Pixabay API](https://img.shields.io/badge/Pixabay-API-191B26?style=flat-square&logo=pixabay&logoColor=white) ![Google Fonts](https://img.shields.io/badge/Google_Fonts-Outfit_e_Josefin_Sans-4285F4?style=flat-square&logo=googlefonts&logoColor=white)
+🌐 **Sito online:** https://skyline-meteo-lisa.netlify.app
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white) ![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?style=flat-square&logo=chartdotjs&logoColor=white) ![OpenWeatherMap API](https://img.shields.io/badge/OpenWeatherMap-API-EB6E4B?style=flat-square) ![Pixabay API](https://img.shields.io/badge/Pixabay-API-191B26?style=flat-square&logo=pixabay&logoColor=white) ![Google Fonts](https://img.shields.io/badge/Google_Fonts-Outfit_e_Josefin_Sans-4285F4?style=flat-square&logo=googlefonts&logoColor=white) ![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat-square&logo=netlify&logoColor=white)
 
 ---
 
@@ -49,6 +51,7 @@ Questa repository contiene il codice sorgente di **Skyline**, una web app per co
 - **Pixabay API**: Foto delle città.
 - **Meteocons**: Icone del meteo (stile "fill"), copiate nel progetto in `src/assets/icons/`.
 - **Google Fonts**: Font Outfit e Josefin Sans.
+- **Netlify**: Pubblicazione del sito. Il file `public/_redirects` fa funzionare i link diretti alle pagine delle città.
 
 ## 🚀 Come Eseguire il Progetto Locale
 
@@ -69,7 +72,7 @@ Questa repository contiene il codice sorgente di **Skyline**, una web app per co
    VITE_OWM_KEY=la_tua_chiave_openweathermap
    VITE_PIXABAY_KEY=la_tua_chiave_pixabay
    ```
-   Il file `.env` è nel `.gitignore` e non viene pubblicato.
+   Il file `.env` è nel `.gitignore` e non viene pubblicato. Nella versione online le due chiavi sono impostate nelle variabili d'ambiente di Netlify.
 
 4. **Avvia il progetto**:
    ```bash
@@ -85,6 +88,7 @@ Questa repository contiene il codice sorgente di **Skyline**, una web app per co
 ├── docs/
 │   └── lighthouse.png             punteggi di Lighthouse mostrati nel README
 ├── public/
+│   ├── _redirects                 regola di Netlify che fa aprire i link diretti alle città
 │   ├── favicon.svg                icona della scheda del browser
 │   └── robots.txt                 indicazioni per i motori di ricerca
 ├── src/
