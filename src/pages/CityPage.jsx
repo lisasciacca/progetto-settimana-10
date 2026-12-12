@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+// useEffect = "usa effetto"; lazy = "pigro": carica un componente solo quando serve; Suspense = "in attesa": mostra un segnaposto mentre il componente arriva
+import { Suspense, lazy, useEffect } from 'react'
 // useParams = legge il nome dall'indirizzo; useSearchParams = "usa i parametri di ricerca": legge la parte dopo il "?" (es. ?paese=IT)
 import { useParams, useSearchParams } from 'react-router-dom'
 import useWeather from '../hooks/useWeather.js'
@@ -8,7 +9,8 @@ import CitySection from '../components/CitySection.jsx'
 import WeatherSection from '../components/WeatherSection.jsx'
 import DetailsList from '../components/DetailsList.jsx'
 import Forecast from '../components/Forecast.jsx'
-import HourlyChart from '../components/HourlyChart.jsx'
+// HourlyChart si carica dopo il resto della pagina (lazy): così il codice di Chart.js, che pesa molto, non rallenta il primo disegno
+const HourlyChart = lazy(() => import('../components/HourlyChart.jsx'))
 import Footer from '../components/Footer.jsx'
 // Lo stile della foto di sfondo
 import './CityPage.css'
@@ -63,13 +65,28 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
   return (
     <>
       <div className="sfondo-citta" aria-hidden="true">
-        {weatherData.cityPhoto && <img src={weatherData.cityPhoto.url} alt="" />}
+        {/* srcSet = "elenco delle immagini": la versione piccola (640w = larga 640 px) e quella grande (1280w), il browser sceglie;
+            sizes = "dimensioni": sugli schermi stretti (fino a 600px) conta come se l'immagine fosse larga 340px, così sul telefono sceglie la piccola;
+            fetchPriority="high" = scaricala per prima; decoding="async" = la decodifica non blocca la pagina */}
+        {weatherData.cityPhoto && (
+          <img
+            src={weatherData.cityPhoto.url}
+            srcSet={`${weatherData.cityPhoto.smallUrl} 640w, ${weatherData.cityPhoto.url} 1280w`}
+            sizes="(max-width: 600px) 340px, 100vw"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+          />
+        )}
       </div>
       <CitySection city={weatherData.city}>
         <WeatherSection currentWeather={weatherData.currentWeather} />
       </CitySection>
       <div className="d-flex flex-column gap-4 pt-4 text-white flex-grow-1">
-        <HourlyChart colonne={ottieniColonneOrarie(weatherData.previsioniApi, weatherData.currentWeather)} />
+        {/* Suspense: finché il grafico non è arrivato mostra un riquadro vuoto alto uguale, così le sezioni sotto non saltano */}
+        <Suspense fallback={<div className="contenuto-centrato" style={{ minHeight: '17rem' }} />}>
+          <HourlyChart colonne={ottieniColonneOrarie(weatherData.previsioniApi, weatherData.currentWeather)} />
+        </Suspense>
         <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
         <Forecast nextDays={ottieniProssimiGiorni(weatherData.previsioniApi)} />
         <Footer cityPhoto={weatherData.cityPhoto} />

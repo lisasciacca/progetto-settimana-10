@@ -39,22 +39,33 @@ function useWeather(cityName, paese, latitudine, longitudine) {
         }
 
         // Meteo attuale e previsioni sono indispensabili: se falliscono si va in errore.
-        // Qualità dell'aria e foto sono facoltative: se falliscono valgono null e la pagina funziona lo stesso.
-        // Promise.all = "tutte le promesse": fa le 4 richieste insieme e aspetta che finiscano tutte.
-        const [currentWeather, previsioniApi, airQuality, cityPhoto] = await Promise.all([
+        // La qualità dell'aria è facoltativa: se fallisce vale null e la pagina funziona lo stesso.
+        // Promise.all = "tutte le promesse": fa le 3 richieste insieme e aspetta che finiscano tutte.
+        // La foto NON si aspetta qui: la pagina compare subito e la foto arriva dopo (vedi più sotto)
+        const [currentWeather, previsioniApi, airQuality] = await Promise.all([
           getCurrentWeather(city.latitude, city.longitude),
           ottieniPrevisioni(city.latitude, city.longitude),
           getAirQuality(city.latitude, city.longitude).catch(() => null),
-          getCityPhoto(city.name, city.country).catch(() => null),
         ])
 
-        // Se la città non è cambiata nel frattempo, salva i dati con stato 'success' (successo)
+        // Se la città non è cambiata nel frattempo, salva i dati con stato 'success' (successo), per ora senza foto (cityPhoto: null)
         if (!isOutdated) {
           setWeatherState({
             chiave,
             status: 'success',
-            weatherData: { city, currentWeather, previsioniApi, airQuality, cityPhoto },
+            weatherData: { city, currentWeather, previsioniApi, airQuality, cityPhoto: null },
           })
+        }
+
+        // Foto della città: facoltativa, si cerca dopo aver mostrato la pagina; se fallisce resta null.
+        // cityPhoto = "foto della città"; quando arriva si aggiunge ai dati, ma solo se siamo ancora sulla stessa città
+        const cityPhoto = await getCityPhoto(city.name, city.country).catch(() => null)
+        if (!isOutdated && cityPhoto) {
+          setWeatherState((statoPrecedente) =>
+            statoPrecedente.chiave === chiave && statoPrecedente.weatherData
+              ? { ...statoPrecedente, weatherData: { ...statoPrecedente.weatherData, cityPhoto } }
+              : statoPrecedente,
+          )
         }
       } catch {
         if (!isOutdated) setWeatherState({ chiave, status: 'error', weatherData: null })

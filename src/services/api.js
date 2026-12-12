@@ -102,11 +102,12 @@ function normalizzaTesto(testo) {
   return testo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 }
 
-// Dal risultato di Pixabay costruisce la foto che usiamo: { url, author, pageUrl }
-// (pageUrl serve per citare l'autore)
+// Dal risultato di Pixabay costruisce la foto che usiamo: { url, smallUrl, author, pageUrl }
+// (url = versione grande da 1280 px, smallUrl = versione piccola da 640 px per gli schermi stretti; pageUrl serve per citare l'autore)
 function creaFoto(risultato) {
   return {
     url: risultato.largeImageURL,
+    smallUrl: risultato.webformatURL,
     author: risultato.user,
     pageUrl: risultato.pageURL,
   }

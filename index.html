@@ -4,10 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Font Outfit di Google Fonts: preconnect = "collegati prima", così si carica più in fretta -->
+    <!-- preconnect = "collegati prima": il browser apre in anticipo la connessione ai siti da cui scaricheremo font, meteo e foto, così si carica più in fretta -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://api.openweathermap.org" />
+    <link rel="preconnect" href="https://pixabay.com" />
+    <link rel="preconnect" href="https://cdn.pixabay.com" />
+    <!-- Font Outfit e Josefin Sans (solo le lettere di SKYLINE) di Google Fonts, caricati senza bloccare il disegno della pagina:
+         rel="preload" as="style" = "scarica in anticipo come stile"; quando è arrivato (onload) diventa uno stile vero (rel="stylesheet").
+         noscript = per chi ha JavaScript spento: carica i font in modo normale -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400&text=SKYLINE&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400&text=SKYLINE&display=swap" rel="stylesheet" />
+    </noscript>
     <title>App Meteo</title>
   </head>
   <body>
