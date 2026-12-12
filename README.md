@@ -2,7 +2,7 @@
 
 Questa repository contiene il codice sorgente di **Skyline**, una web app per consultare il meteo delle città di tutto il mondo, realizzata come progetto d'esame del corso di sviluppo web di Epicode. L'utente cerca una città e viene portato a una pagina di dettaglio con la foto della città, il tempo attuale, le informazioni principali, le previsioni dei prossimi giorni e il prospetto delle prossime ore. La foto della città fa da sfondo a tutta la pagina e le sezioni sono in vetro scuro.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white) ![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?style=flat-square&logo=chartdotjs&logoColor=white) ![OpenWeatherMap API](https://img.shields.io/badge/OpenWeatherMap-API-EB6E4B?style=flat-square) ![Pixabay API](https://img.shields.io/badge/Pixabay-API-191B26?style=flat-square&logo=pixabay&logoColor=white) ![Google Fonts](https://img.shields.io/badge/Google_Fonts-Outfit-4285F4?style=flat-square&logo=googlefonts&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=flat-square&logo=reactrouter&logoColor=white) ![Chart.js](https://img.shields.io/badge/Chart.js-4-FF6384?style=flat-square&logo=chartdotjs&logoColor=white) ![OpenWeatherMap API](https://img.shields.io/badge/OpenWeatherMap-API-EB6E4B?style=flat-square) ![Pixabay API](https://img.shields.io/badge/Pixabay-API-191B26?style=flat-square&logo=pixabay&logoColor=white) ![Google Fonts](https://img.shields.io/badge/Google_Fonts-Outfit_e_Josefin_Sans-4285F4?style=flat-square&logo=googlefonts&logoColor=white)
 
 ---
 
@@ -20,17 +20,18 @@ Questa repository contiene il codice sorgente di **Skyline**, una web app per co
 
 ## ✨ Funzionalità
 
-- **Ricerca per città**: Barra di ricerca nell'header che porta alla pagina di dettaglio della città (`/citta/:nome`). La pagina di partenza mostra Roma.
-- **Ultime ricerche**: Le città cercate con successo vengono salvate nel `localStorage` (al massimo 5) e mostrate come pill accanto alla barra di ricerca.
-- **Foto della città**: La foto di Pixabay è lo sfondo fisso di tutta la pagina, con un velo scuro per far leggere i testi. La ricerca usa il nome della città e il paese e accetta la prima foto che ha il nome tra i tag; se non c'è prende una foto del paese, e se manca anche quella resta una sfumatura azzurra.
+- **Ricerca per città**: Barra di ricerca nell'header (con pulsante a forma di lente) che porta alla pagina di dettaglio della città (`/citta/:nome`). La pagina di partenza mostra Roma.
+- **Suggerimenti di ricerca**: Dopo 3 lettere, e una breve attesa dall'ultima digitata, compare un elenco di massimo 5 città con regione e paese (es. «Dragona, Lazio (IT)»). Si sceglie con il mouse o con le frecce, Invio ed Esc. La città scelta si apre con paese e coordinate nell'indirizzo (`?paese=…&lat=…&lon=…`), così le città con lo stesso nome non si confondono.
+- **Ultime ricerche**: Le città cercate con successo vengono salvate nel `localStorage` (al massimo 4) e mostrate come pill accanto alla barra di ricerca; su mobile stanno in una riga a parte, centrate, sotto il nome e la barra.
+- **Foto della città**: La foto di Pixabay (larga almeno 1280 px) è lo sfondo fisso di tutta la pagina, con un velo scuro al 50% per far leggere i testi. La ricerca usa il nome della città e il paese e accetta la prima foto che ha il nome tra i tag; se non c'è prende una foto del paese, e se manca anche quella resta una sfumatura azzurra.
 - **Orologio**: Ora e data del computer dell'utente, aggiornate ogni secondo, in alto a destra con il nome della città e il paese.
-- **Meteo attuale**: Barra di vetro sulla foto con icona, temperatura, descrizione, minima, massima e temperatura percepita.
+- **Meteo attuale**: Barra di vetro compatta, allineata a sinistra sulla foto, con icona, temperatura e, in due righe, descrizione e minima, massima e temperatura percepita.
 - **Prospetto orario**: Fascia scorrevole (con le frecce o con il dito) delle prossime 24 ore: ora della città, icona, probabilità di pioggia e, sotto, la linea della temperatura (Chart.js) con le temperature sopra i punti. La prima colonna è il meteo di adesso, e l'alba e il tramonto compaiono tra le ore, al loro posto.
 - **Dettagli**: Vento (in km/h, con la direzione), umidità, pressione, visibilità, nuvolosità e qualità dell'aria, su due colonne con le icone.
 - **Previsioni dei prossimi 4 giorni**: Card con giorno, icona, minima, massima e probabilità di pioggia.
-- **Aspetto**: Sezioni in vetro scuro (sfondo trasparente e sfocato) sulla foto, font Outfit e contenuto centrato all'85% della larghezza. Le icone del meteo sono Meteocons.
+- **Aspetto**: Sezioni in vetro scuro (sfondo trasparente e sfocato) sulla foto, font Outfit (e Josefin Sans per il nome «SKYLINE» nell'header), titoli con una leggera ombra e contenuto centrato all'85% della larghezza. Anche la barra di ricerca e i pulsanti sono in vetro. Le icone del meteo sono Meteocons.
 - **Footer**: Credito dell'autore della foto (con il link a Pixabay) e il nome di chi ha realizzato il sito, con il link al suo GitHub.
-- **Gestione degli errori**: Pagina di errore con immagine dedicata per città non trovata, pagina inesistente o problemi di connessione, con l'header sempre visibile per cercare di nuovo. Durante il caricamento compare un sole che gira.
+- **Gestione degli errori**: Pagina di errore con immagine dedicata, messaggio in una card di vetro e pulsante di vetro per tornare alla home, per città non trovata, pagina inesistente o problemi di connessione, con l'header sempre visibile per cercare di nuovo. Durante il caricamento compare un sole che gira.
 
 ## 🛠️ Tecnologie Utilizzate
 
@@ -39,10 +40,10 @@ Questa repository contiene il codice sorgente di **Skyline**, una web app per co
 - **Bootstrap 5.3**: Griglia, card e classi di utilità per il layout.
 - **React Router 7**: Gestione delle route della pagina di partenza, del dettaglio città e degli errori.
 - **Chart.js 4 e react-chartjs-2**: Grafico del prospetto orario.
-- **OpenWeatherMap API**: Geocoding, meteo attuale, previsioni a 5 giorni con passo di 3 ore e qualità dell'aria.
+- **OpenWeatherMap API**: Geocoding (anche per i suggerimenti di ricerca), meteo attuale, previsioni a 5 giorni con passo di 3 ore e qualità dell'aria.
 - **Pixabay API**: Foto delle città.
 - **Meteocons**: Icone del meteo (stile "fill"), copiate nel progetto in `src/assets/icons/`.
-- **Google Fonts**: Font Outfit.
+- **Google Fonts**: Font Outfit e Josefin Sans.
 
 ## 🚀 Come Eseguire il Progetto Locale
 
@@ -91,12 +92,12 @@ Questa repository contiene il codice sorgente di **Skyline**, una web app per co
 │   │   ├── HourlyChart            fascia scorrevole delle prossime 24 ore con la linea della temperatura
 │   │   └── Footer                 credito della foto e nome di chi ha fatto il sito
 │   ├── fixedComponents/           componenti sempre presenti
-│   │   ├── Header                 logo, nome, ultime ricerche e ricerca
+│   │   ├── Header                 nome, ultime ricerche e ricerca
 │   │   ├── Logo                   logo di Skyline
-│   │   ├── SearchBar              barra di ricerca
+│   │   ├── SearchBar              barra di ricerca con suggerimenti
 │   │   ├── RecentSearches         pill delle ultime città
 │   │   ├── Loader                 sole che gira durante il caricamento
-│   │   └── ErrorMessage           pagina di errore
+│   │   └── ErrorMessage           pagina di errore in vetro
 │   ├── hooks/
 │   │   ├── useWeather.js          carica i dati meteo di una città
 │   │   └── useRecentSearches.js   gestisce le ultime ricerche nel localStorage
@@ -154,7 +155,7 @@ Il lavoro è stato diviso in fasi, seguite in quest'ordine. La tabella mostra a 
 - Foto delle città: [Pixabay](https://pixabay.com/).
 - Dati meteo: [OpenWeatherMap](https://openweathermap.org/).
 - Icone del meteo: [Meteocons](https://github.com/basmilius/meteocons-poc) di Bas Milius, licenza MIT (con la rotazione dei raggi del sole rallentata).
-- Font: [Outfit](https://fonts.google.com/specimen/Outfit) su Google Fonts.
+- Font: [Outfit](https://fonts.google.com/specimen/Outfit) e [Josefin Sans](https://fonts.google.com/specimen/Josefin+Sans) su Google Fonts.
 
 ---
 
