@@ -6,6 +6,8 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 // Lo stile di Bootstrap
 import 'bootstrap/dist/css/bootstrap.min.css'
+// Il nostro stile generale (la font), dopo quello di Bootstrap così vince
+import './index.css'
 // Il componente principale dell'app
 import App from './App.jsx'
 

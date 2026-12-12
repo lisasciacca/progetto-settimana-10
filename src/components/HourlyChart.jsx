@@ -40,7 +40,8 @@ const etichetteTemperatura = {
     const { ctx } = grafico
     // ctx = "contesto": la penna con cui si disegna sul canvas (la tela del grafico)
     ctx.save()
-    ctx.font = `500 17px ${ChartJS.defaults.font.family}`
+    // getComputedStyle(document.body).fontFamily = la font usata dal sito (il canvas non la prende da solo)
+    ctx.font = `500 17px ${getComputedStyle(document.body).fontFamily}`
     ctx.textAlign = 'center'
     ctx.fillStyle = 'oklch(0.32 0.04 250)'
     grafico.getDatasetMeta(0).data.forEach((punto, posizione) => {

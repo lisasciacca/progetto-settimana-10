@@ -1,0 +1,4 @@
+/* Font di tutto il sito: Outfit (caricata in index.html). --bs-body-font-family = "font del corpo" di Bootstrap */
+:root {
+  --bs-body-font-family: 'Outfit', sans-serif;
+}
