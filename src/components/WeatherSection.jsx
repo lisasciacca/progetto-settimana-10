@@ -1,7 +1,9 @@
 // L'immagine giusta per il codice dell'icona (es. "01d")
 import { ottieniIconaMeteo } from '../utils/weatherIcons.js'
+// Lo stile della barra di vetro
+import './WeatherSection.css'
 
-// Sezione del meteo di adesso: temperatura, icona, descrizione, minima, massima e percepita.
+// Barra di vetro del meteo di adesso, sta in basso sulla foto: temperatura, icona, descrizione, minima, massima e percepita.
 // currentWeather = "meteo attuale": la risposta di OpenWeatherMap per il momento presente
 function WeatherSection({ currentWeather }) {
   // main = i valori principali (le temperature); weather[0] = la descrizione del tempo (la prima dell'elenco)
@@ -19,23 +21,22 @@ function WeatherSection({ currentWeather }) {
   const temperaturaMassima = Math.round(main.temp_max)
   const temperaturaPercepita = Math.round(main.feels_like)
 
-  // section = sezione; d-flex align-items-center = icona e testi in riga, allineati in verticale;
-  // gap = spazio tra gli elementi; contenuto-centrato = largo l'85% e centrato (vedi index.css); py-4 = spazio in alto e in basso
+  // section = sezione; weather-bar = la barra di vetro (nel file CSS); d-flex flex-wrap align-items-center = icona e testi in riga,
+  // allineati in verticale, e su schermi stretti vanno a capo; gap-3 = spazio tra gli elementi;
+  // rounded-4 = angoli arrotondati; px-3 py-2 = spazio interno
   return (
-    <section className="d-flex align-items-center gap-3 contenuto-centrato py-4">
+    <section className="weather-bar d-flex flex-wrap align-items-center gap-3 rounded-4 px-3 py-2">
       {/* Icona del tempo (Meteocons); alt="" = vuoto, perché la descrizione
           è già scritta qui accanto e lo screen reader non deve leggerla due volte */}
-      <img src={ottieniIconaMeteo(icon)} alt="" width="100" height="100" />
-      <div>
-        {/* Temperatura attuale in grande */}
-        <p className="display-3 fw-semibold m-0">{temperatura}°</p>
-        {/* Descrizione del tempo */}
-        <p className="fs-5 m-0">{descrizioneMaiuscola}</p>
-        {/* Minima, massima e percepita di oggi */}
-        <p className="m-0">
-          Min {temperaturaMinima}° · Max {temperaturaMassima}° · Percepita {temperaturaPercepita}°
-        </p>
-      </div>
+      <img src={ottieniIconaMeteo(icon)} alt="" width="64" height="64" />
+      {/* Temperatura attuale in grande */}
+      <p className="display-5 fw-semibold m-0">{temperatura}°</p>
+      {/* Descrizione del tempo */}
+      <p className="fs-5 m-0">{descrizioneMaiuscola}</p>
+      {/* Minima, massima e percepita di oggi; ms-auto = "margine a sinistra automatico", le spinge a destra */}
+      <p className="ms-auto m-0">
+        Min {temperaturaMinima}° · Max {temperaturaMassima}° · Percepita {temperaturaPercepita}°
+      </p>
     </section>
   )
 }

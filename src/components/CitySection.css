@@ -17,12 +17,6 @@
   padding-top: 5rem;
 }
 
-/* line-height = altezza della riga: 1 toglie lo spazio vuoto sopra e sotto le lettere, così la distanza dal bordo in basso
-   è quella che si vede (1rem + lo spazio sotto le lettere) e non una più grande */
-.city-section h1 {
-  line-height: 1;
-}
-
 @media (max-width: 991.98px) {
   .city-section {
     padding-top: 8rem;

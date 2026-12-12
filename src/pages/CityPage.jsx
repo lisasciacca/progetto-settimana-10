@@ -9,7 +9,6 @@ import DetailsList from '../components/DetailsList.jsx'
 import Forecast from '../components/Forecast.jsx'
 import HourlyChart from '../components/HourlyChart.jsx'
 import Footer from '../components/Footer.jsx'
-import WeatherBackground from '../components/WeatherBackground.jsx'
 import { ottieniTipoMeteo } from '../utils/weatherType.js'
 // Lo stile della parte bassa della pagina (sfondo e testo in base al tempo)
 import './CityPage.css'
@@ -56,18 +55,16 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
   const icon = weatherData.currentWeather.weather[0].icon
   const { tipo, momento } = ottieniTipoMeteo(icon)
 
-  // In ordine: CitySection = "sezione città" (foto, nome, paese e orologio);
-  // WeatherBackground = "sfondo del meteo": lo sfondo animato, solo dietro WeatherSection = "sezione meteo" (meteo di adesso).
+  // In ordine: CitySection = "sezione città" (foto, nome, paese, orologio e, in basso, WeatherSection = "sezione meteo": il meteo di adesso).
   // Poi la parte bassa, con sfondo e testo scelti dal tempo (classe city-page--TIPO-MOMENTO, nel file CSS);
   // flex-grow-1 = riempie lo spazio fino in fondo alla pagina. Dentro: HourlyChart = "grafico orario" (le colonne delle prossime 24 ore),
   // DetailsList = "elenco dei dettagli", Forecast = "previsioni" dei prossimi giorni (i 4 giorni completi),
   // Footer = "piè di pagina" (credito della foto e nome)
   return (
     <>
-      <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto} />
-      <WeatherBackground icon={icon}>
+      <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto}>
         <WeatherSection currentWeather={weatherData.currentWeather} />
-      </WeatherBackground>
+      </CitySection>
       <div className={`city-page city-page--${tipo}-${momento} flex-grow-1`}>
         <HourlyChart colonne={ottieniColonneOrarie(weatherData.previsioniApi, weatherData.currentWeather)} />
         <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
