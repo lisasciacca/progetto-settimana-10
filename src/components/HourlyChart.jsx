@@ -18,9 +18,9 @@ import './HourlyChart.css'
 // register = "registra": da fare una volta sola, fuori dal componente
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, LineController)
 
-// LARGHEZZA_COLONNA = quanto è larga ogni colonna in pixel. ALTEZZA_LINEA = l'altezza del disegno della linea.
+// LARGHEZZA_MINIMA_COLONNA = quanto è larga almeno ogni colonna in pixel (se c'è spazio si allarga). ALTEZZA_LINEA = l'altezza del disegno della linea.
 // Servono sia alle colonne sia al grafico, così i punti stanno esattamente sotto la propria colonna
-const LARGHEZZA_COLONNA = 76
+const LARGHEZZA_MINIMA_COLONNA = 76
 const ALTEZZA_LINEA = 160
 
 // Dalla temperatura restituisce il colore della linea: freddo = azzurro, caldo = arancione, in mezzo il verde.
@@ -64,29 +64,37 @@ function HourlyChart({ colonne }) {
   // Se si può ancora scorrere indietro o avanti: le frecce compaiono solo quando servono
   const [puoScorrereIndietro, setPuoScorrereIndietro] = useState(false)
   const [puoScorrereAvanti, setPuoScorrereAvanti] = useState(false)
+  // larghezzaPannello = quanto è largo lo spazio per le colonne in pixel (0 finché non si misura)
+  const [larghezzaPannello, setLarghezzaPannello] = useState(0)
 
-  // aggiornaFrecce = "aggiorna le frecce": guarda a che punto è lo scorrimento (scrollLeft = quanto abbiamo scorso)
-  const aggiornaFrecce = useCallback(() => {
+  // larghezzaColonna = la larghezza di ogni colonna: la larghezza del pannello divisa per il numero di colonne (Math.floor = arrotonda per difetto),
+  // ma mai meno del minimo. Se c'è spazio le colonne si allargano e riempiono il pannello, altrimenti restano strette e si scorre
+  const larghezzaColonna = Math.max(LARGHEZZA_MINIMA_COLONNA, Math.floor(larghezzaPannello / colonne.length))
+
+  // aggiornaMisure = "aggiorna le misure": misura la larghezza del pannello (clientWidth) e guarda a che punto è lo scorrimento
+  // (scrollLeft = quanto abbiamo scorso) per mostrare o nascondere le frecce
+  const aggiornaMisure = useCallback(() => {
     const scorrevole = scorrevoleRef.current
+    setLarghezzaPannello(scorrevole.clientWidth)
     setPuoScorrereIndietro(scorrevole.scrollLeft > 0)
     // scrollWidth = larghezza totale, clientWidth = larghezza visibile; -1 per i decimali
     setPuoScorrereAvanti(scorrevole.scrollLeft + scorrevole.clientWidth < scorrevole.scrollWidth - 1)
   }, [])
 
   // ResizeObserver = "osservatore delle dimensioni": avvisa quando la larghezza cambia (anche la prima volta),
-  // così le frecce restano giuste se si ridimensiona la finestra. Il return toglie l'osservatore quando il componente sparisce
+  // così colonne e frecce restano giuste se si ridimensiona la finestra. Il return toglie l'osservatore quando il componente sparisce
   useEffect(() => {
-    const osservatore = new ResizeObserver(aggiornaFrecce)
+    const osservatore = new ResizeObserver(aggiornaMisure)
     osservatore.observe(scorrevoleRef.current)
     return () => osservatore.disconnect()
-  }, [aggiornaFrecce])
+  }, [aggiornaMisure])
 
   // scorri = scorre di 3 colonne. direzione = -1 indietro, 1 avanti.
   // Se la persona ha chiesto meno animazioni (prefers-reduced-motion) lo scorrimento è immediato
   const scorri = (direzione) => {
     const menoAnimazioni = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     scorrevoleRef.current.scrollBy({
-      left: direzione * LARGHEZZA_COLONNA * 3,
+      left: direzione * larghezzaColonna * 3,
       behavior: menoAnimazioni ? 'auto' : 'smooth',
     })
   }
@@ -127,7 +135,7 @@ function HourlyChart({ colonne }) {
     ],
   }
 
-  // options = "opzioni": responsive false = il grafico ha la larghezza che gli diamo noi (una colonna ogni 76px);
+  // options = "opzioni": responsive false = il grafico ha la larghezza che gli diamo noi (una colonna ogni larghezzaColonna pixel);
   // animation false = niente animazione; gli assi sono nascosti (display false) perché ci sono le colonne.
   // offset true = i punti stanno al centro della loro colonna.
   // layout.padding = spazio sopra per le scritte e sotto per i punti più bassi.
@@ -184,14 +192,14 @@ function HourlyChart({ colonne }) {
         <div
           ref={scorrevoleRef}
           className="orario-scorrevole overflow-x-auto"
-          onScroll={aggiornaFrecce}
+          onScroll={aggiornaMisure}
           tabIndex={0}
           role="region"
           aria-label="Meteo ora per ora, scorri per vedere le ore successive"
         >
           <div
             className="position-relative"
-            style={{ width: `${colonne.length * LARGHEZZA_COLONNA}px` }}
+            style={{ width: `${colonne.length * larghezzaColonna}px` }}
           >
             <ol className="list-unstyled d-flex m-0 p-0">
               {colonne.map((colonna) => {
@@ -206,7 +214,7 @@ function HourlyChart({ colonne }) {
                   <li
                     key={colonna.dataTime}
                     className="text-center"
-                    style={{ width: `${LARGHEZZA_COLONNA}px` }}
+                    style={{ width: `${larghezzaColonna}px` }}
                   >
                     <div className="orario-ora small">{colonna.orario}</div>
                     <img src={immagine} alt="" width="42" height="42" className="d-block mx-auto my-1" />
@@ -231,10 +239,11 @@ function HourlyChart({ colonne }) {
               })}
             </ol>
             <Line
+              key={larghezzaColonna}
               data={data}
               options={options}
               plugins={[etichetteTemperatura]}
-              width={colonne.length * LARGHEZZA_COLONNA}
+              width={colonne.length * larghezzaColonna}
               height={ALTEZZA_LINEA}
               className="position-absolute bottom-0 start-0"
               role="img"
