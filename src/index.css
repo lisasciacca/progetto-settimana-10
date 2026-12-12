@@ -3,9 +3,26 @@
   --bs-body-font-family: 'Outfit', sans-serif;
 }
 
-/* Contenuto centrato: largo l'85% della pagina e al centro. Foto, header e sfondi restano a tutta larghezza,
+/* Contenuto centrato: largo l'85% della pagina e al centro. Header e foto di sfondo restano a tutta larghezza,
    solo i contenuti usano questa classe. width: 85% (e non 85vw) perché vw conta anche la barra di scorrimento e sposterebbe il centro */
 .contenuto-centrato {
   width: 85%;
   margin-inline: auto;
+}
+
+/* Sfondo di riserva di tutto il sito: sfumatura azzurra (colori OKLCH). Dietro le pagine di caricamento e quando la foto manca;
+   min-height 100vh = alta almeno quanto lo schermo, così la sfumatura copre tutta la pagina */
+body {
+  min-height: 100vh;
+  background: linear-gradient(oklch(0.75 0.1 235), oklch(0.5 0.12 250)) fixed;
+}
+
+/* Vetro scuro: sfondo scuro trasparente, bordo sottile chiaro e sfocatura (backdrop-filter = "filtro dello sfondo")
+   di ciò che sta dietro, cioè la foto. Il testo è bianco. -webkit- è la versione per Safari */
+.vetro {
+  background: oklch(0.15 0.02 250 / 0.45);
+  border: 0.5px solid oklch(1 0 0 / 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: white;
 }

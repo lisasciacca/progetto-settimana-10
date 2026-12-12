@@ -9,8 +9,7 @@ import DetailsList from '../components/DetailsList.jsx'
 import Forecast from '../components/Forecast.jsx'
 import HourlyChart from '../components/HourlyChart.jsx'
 import Footer from '../components/Footer.jsx'
-import { ottieniTipoMeteo } from '../utils/weatherType.js'
-// Lo stile della parte bassa della pagina (sfondo e testo in base al tempo)
+// Lo stile della foto di sfondo
 import './CityPage.css'
 import { ottieniColonneOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
 
@@ -51,22 +50,22 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
   // airQualityIndex = "indice di qualità dell'aria" (da 1 a 5); "?." e "?? null" danno null se manca
   const airQualityIndex = weatherData.airQuality?.list[0].main.aqi ?? null
 
-  // icon = "icona": il codice dell'icona del meteo attuale (es. "01d"); tipo = che tempo fa, momento = giorno o notte
-  const icon = weatherData.currentWeather.weather[0].icon
-  const { tipo, momento } = ottieniTipoMeteo(icon)
-
-  // In ordine: CitySection = "sezione città" (foto, nome, paese, orologio e, in basso, WeatherSection = "sezione meteo": il meteo di adesso).
-  // Poi la parte bassa, con sfondo e testo scelti dal tempo (classe city-page--TIPO-MOMENTO, nel file CSS);
-  // flex-grow-1 = riempie lo spazio fino in fondo alla pagina; d-flex flex-column gap-4 pt-4 = sezioni in colonna con lo stesso spazio
-  // tra una e l'altra (gap-4 = 1.5rem) e lo stesso spazio in alto. Dentro: HourlyChart = "grafico orario" (le colonne delle prossime 24 ore),
+  // In ordine: lo sfondo, cioè la foto della città ferma dietro a tutta la pagina (alt="" e aria-hidden: è solo decorazione;
+  // se la foto manca si vede la sfumatura azzurra del sito); poi CitySection = "sezione città" (nome, paese, orologio e, in basso,
+  // WeatherSection = "sezione meteo": il meteo di adesso). Poi la parte bassa: flex-grow-1 = riempie lo spazio fino in fondo alla pagina;
+  // d-flex flex-column gap-4 pt-4 = sezioni in colonna con lo stesso spazio tra una e l'altra (gap-4 = 1.5rem) e in alto; text-white = testo bianco.
+  // Dentro: HourlyChart = "grafico orario" (le colonne delle prossime 24 ore),
   // DetailsList = "elenco dei dettagli", Forecast = "previsioni" dei prossimi giorni (i 4 giorni completi),
   // Footer = "piè di pagina" (credito della foto e nome)
   return (
     <>
-      <CitySection city={weatherData.city} cityPhoto={weatherData.cityPhoto}>
+      <div className="sfondo-citta" aria-hidden="true">
+        {weatherData.cityPhoto && <img src={weatherData.cityPhoto.url} alt="" />}
+      </div>
+      <CitySection city={weatherData.city}>
         <WeatherSection currentWeather={weatherData.currentWeather} />
       </CitySection>
-      <div className={`city-page city-page--${tipo}-${momento} d-flex flex-column gap-4 pt-4 flex-grow-1`}>
+      <div className="d-flex flex-column gap-4 pt-4 text-white flex-grow-1">
         <HourlyChart colonne={ottieniColonneOrarie(weatherData.previsioniApi, weatherData.currentWeather)} />
         <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
         <Forecast nextDays={ottieniProssimiGiorni(weatherData.previsioniApi)} />

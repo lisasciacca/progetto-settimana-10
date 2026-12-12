@@ -28,7 +28,7 @@ function Forecast({ nextDays }) {
           // key = "chiave": serve a React per riconoscere ogni card; la data è unica per ogni giorno
           return (
             <div className="col" key={day.date}>
-              <article className="card h-100 text-center shadow-sm p-3">
+              <article className="vetro rounded-4 h-100 text-center p-3">
                 <h3 className="h6 text-capitalize">{etichettaGiorno}</h3>
                 <img
                   src={ottieniIconaMeteo(day.icon)}

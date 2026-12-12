@@ -100,12 +100,12 @@ function DetailsList({ currentWeather, airQualityIndex }) {
 
   // section = sezione con il titolo (h2 h4 = stesso stile degli altri titoli); contenuto-centrato = largo l'85% e centrato (vedi index.css).
   // ul = elenco (list-unstyled = senza puntini); details-list = le due colonne, nel file CSS;
-  // bg-white rounded-4 shadow-sm = riquadro bianco con angoli arrotondati e ombra leggera, come le altre card;
+  // vetro rounded-4 = riquadro di vetro scuro con angoli arrotondati, come le altre card;
   // px-4 py-2 = spazio interno; m-0 = senza margini
   return (
     <section className="contenuto-centrato">
       <h2 className="h4">Dettagli</h2>
-      <ul className="details-list list-unstyled bg-white rounded-4 shadow-sm px-4 py-2 m-0">
+      <ul className="details-list list-unstyled vetro rounded-4 px-4 py-2 m-0">
         <Riga icona="vento" etichetta="Vento" valore={`${ventoKmh} km/h da ${direzioneVento}`} />
         <Riga icona="umidita" etichetta="Umidità" valore={`${main.humidity}%`} />
         <Riga icona="pressione" etichetta="Pressione" valore={`${main.pressure} hPa`} />

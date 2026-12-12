@@ -21,7 +21,7 @@ function Header({ ricercheRecenti }) {
     <header className="header-glass position-absolute top-0 start-0 w-100 z-3 py-2">
       <div className="contenuto-centrato d-flex flex-wrap align-items-center gap-3">
         {/* Logo e scritta formano un collegamento alla pagina iniziale ("/") */}
-        <Link to="/" className="d-flex align-items-center gap-2 text-decoration-none text-dark">
+        <Link to="/" className="d-flex align-items-center gap-2 text-decoration-none text-white">
           <Logo size={27} />
           <span className="fs-4 fw-semibold">Skyline</span>
         </Link>

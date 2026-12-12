@@ -29,7 +29,7 @@ function ottieniColoreTemperatura(temperature) {
   // Tiene la temperatura tra 0 e 30 gradi, poi la trasforma in un numero da 0 a 1
   const quantoCaldo = Math.min(Math.max(temperature, 0), 30) / 30
   const hue = 240 - quantoCaldo * 185
-  return `oklch(0.68 0.15 ${hue})`
+  return `oklch(0.8 0.15 ${hue})`
 }
 
 // Plugin nostro (un piccolo pezzo che si aggiunge a Chart.js): scrive la temperatura sopra ogni punto.
@@ -43,7 +43,7 @@ const etichetteTemperatura = {
     // getComputedStyle(document.body).fontFamily = la font usata dal sito (il canvas non la prende da solo)
     ctx.font = `500 17px ${getComputedStyle(document.body).fontFamily}`
     ctx.textAlign = 'center'
-    ctx.fillStyle = 'oklch(0.32 0.04 250)'
+    ctx.fillStyle = 'white'
     grafico.getDatasetMeta(0).data.forEach((punto, posizione) => {
       const temperatura = grafico.data.datasets[0].data[posizione]
       // Alba e tramonto non hanno la temperatura (null): niente scritta
@@ -122,7 +122,7 @@ function HourlyChart({ colonne }) {
         pointRadius: 4.5,
         pointBorderWidth: 2,
         pointBackgroundColor: 'white',
-        pointBorderColor: 'oklch(0.32 0.04 250)',
+        pointBorderColor: 'oklch(0.15 0.02 250)',
       },
     ],
   }
@@ -150,11 +150,11 @@ function HourlyChart({ colonne }) {
   return (
     <section className="contenuto-centrato">
       <h2 className="h4">Prossime ore</h2>
-      <div className="orario position-relative bg-white rounded-4 shadow-sm py-2">
+      <div className="orario vetro position-relative rounded-4 py-2">
         {puoScorrereIndietro && (
           <button
             type="button"
-            className="orario-freccia orario-freccia--indietro position-absolute btn bg-white rounded-circle p-0 d-flex align-items-center justify-content-center"
+            className="orario-freccia orario-freccia--indietro position-absolute btn rounded-circle p-0 d-flex align-items-center justify-content-center"
             aria-label="Ore precedenti"
             onClick={() => scorri(-1)}
           >
@@ -169,7 +169,7 @@ function HourlyChart({ colonne }) {
         {puoScorrereAvanti && (
           <button
             type="button"
-            className="orario-freccia orario-freccia--avanti position-absolute btn bg-white rounded-circle p-0 d-flex align-items-center justify-content-center"
+            className="orario-freccia orario-freccia--avanti position-absolute btn rounded-circle p-0 d-flex align-items-center justify-content-center"
             aria-label="Ore successive"
             onClick={() => scorri(1)}
           >

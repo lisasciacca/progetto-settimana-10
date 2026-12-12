@@ -18,7 +18,7 @@ function RecentSearches({ ricercheRecenti }) {
         {ricercheRecenti.map((nomeCitta) => (
           <li key={nomeCitta}>
             {/* Cliccando la pill si va alla pagina di quella città */}
-            <Link to={`/citta/${encodeURIComponent(nomeCitta)}`} className="btn btn-sm btn-outline-secondary rounded-pill">
+            <Link to={`/citta/${encodeURIComponent(nomeCitta)}`} className="btn btn-sm btn-outline-light rounded-pill">
               {nomeCitta}
             </Link>
           </li>
