@@ -15,3 +15,48 @@
   font-size: 1.5rem;
   letter-spacing: 0.2em;
 }
+
+/* Campo di ricerca di vetro: sfondo bianco molto trasparente, bordo sottile chiaro, testo bianco e sfocatura.
+   padding = spazio interno; ::placeholder = il testo di esempio, bianco un po' più tenue */
+.ricerca-campo {
+  padding: 0.4rem 1rem;
+  background: oklch(1 0 0 / 0.14);
+  border: 0.5px solid oklch(1 0 0 / 0.45);
+  color: white;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ricerca-campo::placeholder {
+  color: oklch(1 0 0 / 0.75);
+}
+
+/* Quando il campo è selezionato (focus) compare un anello bianco, così chi usa la tastiera vede dov'è; outline = contorno */
+.ricerca-campo:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* La X per cancellare il testo (cancel button = "pulsante annulla") di Chrome è scura: filter invert la rende bianca */
+.ricerca-campo::-webkit-search-cancel-button {
+  filter: invert(1);
+}
+
+/* Pulsante di vetro: sfondo bianco al 20%, bordo e testo bianchi; al passaggio del mouse (hover) e con la tastiera (focus-visible)
+   si schiarisce */
+.ricerca-pulsante {
+  padding: 0.4rem 1rem;
+  background: oklch(1 0 0 / 0.2);
+  border: 0.5px solid oklch(1 0 0 / 0.6);
+  color: white;
+}
+
+.ricerca-pulsante:hover,
+.ricerca-pulsante:focus-visible {
+  background: oklch(1 0 0 / 0.35);
+}
+
+.ricerca-pulsante:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}

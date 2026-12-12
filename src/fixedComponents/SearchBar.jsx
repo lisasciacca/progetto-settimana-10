@@ -29,17 +29,18 @@ function SearchBar() {
       <label htmlFor="ricerca-citta" className="visually-hidden">
         Cerca una città
       </label>
-      {/* value = il testo mostrato; onChange = "al cambiamento": salva ciò che scrivi; placeholder = testo di esempio */}
+      {/* ricerca-campo rounded-pill = campo di vetro con gli angoli completamente arrotondati (stile nel file Header.css);
+          value = il testo mostrato; onChange = "al cambiamento": salva ciò che scrivi; placeholder = testo di esempio */}
       <input
         id="ricerca-citta"
         type="search"
-        className="form-control me-2"
+        className="ricerca-campo rounded-pill me-2"
         placeholder="Cerca una città"
         value={testoRicerca}
         onChange={(evento) => setTestoRicerca(evento.target.value)}
       />
-      {/* Pulsante che invia il modulo */}
-      <button type="submit" className="btn btn-primary">
+      {/* Pulsante che invia il modulo: ricerca-pulsante = pulsante di vetro (stile nel file Header.css) */}
+      <button type="submit" className="ricerca-pulsante rounded-pill">
         Cerca
       </button>
     </form>
