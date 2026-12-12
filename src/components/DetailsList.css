@@ -1,4 +1,9 @@
-/* Elenco dei dettagli su due colonne */
+/* Elenco dei dettagli su due colonne, dentro un riquadro bianco: testo scuro anche di notte */
+
+/* color = colore del testo (OKLCH, lo stesso del grafico delle ore) */
+.details-list {
+  color: oklch(0.32 0.04 250);
+}
 
 /* columns: 2 = "colonne": il testo si divide in due colonne, riempie prima la sinistra (3 righe) e poi la destra;
    column-gap = spazio tra le colonne */
@@ -8,10 +13,10 @@
 }
 
 /* break-inside: avoid = una riga non si spezza tra due colonne; border-bottom = linea sottile sotto ogni riga
-   (colore --pagina-linea, deciso dal tempo: vedi CityPage.css) */
+   (scura e trasparente) */
 .details-list li {
   break-inside: avoid;
-  border-bottom: 0.5px solid var(--pagina-linea, oklch(0 0 0 / 0.15));
+  border-bottom: 0.5px solid oklch(0.32 0.04 250 / 0.2);
 }
 
 /* Niente linea sotto l'ultima riga di ogni colonna: la terza (fine della colonna sinistra) e l'ultima */
@@ -26,6 +31,6 @@
     columns: 1;
   }
   .details-list li:nth-child(3) {
-    border-bottom: 0.5px solid var(--pagina-linea, oklch(0 0 0 / 0.15));
+    border-bottom: 0.5px solid oklch(0.32 0.04 250 / 0.2);
   }
 }
