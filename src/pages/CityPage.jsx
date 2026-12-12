@@ -13,7 +13,7 @@ import WeatherBackground from '../components/WeatherBackground.jsx'
 import { ottieniTipoMeteo } from '../utils/weatherType.js'
 // Lo stile della parte bassa della pagina (sfondo e testo in base al tempo)
 import './CityPage.css'
-import { ottieniFasceOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
+import { ottieniColonneOrarie, ottieniProssimiGiorni } from '../utils/forecast.js'
 
 // Pagina di dettaglio della città: mentre carica mostra il sole, se c'è un problema l'errore, altrimenti tutte le sezioni del meteo.
 // defaultCity = "città predefinita": si usa sulla pagina iniziale, dove l'indirizzo non ha il nome
@@ -69,9 +69,9 @@ function CityPage({ defaultCity, aggiungiRicerca }) {
         <WeatherSection currentWeather={weatherData.currentWeather} />
       </WeatherBackground>
       <div className={`city-page city-page--${tipo}-${momento} flex-grow-1`}>
+        <HourlyChart colonne={ottieniColonneOrarie(weatherData.previsioniApi, weatherData.currentWeather)} />
         <DetailsList currentWeather={weatherData.currentWeather} airQualityIndex={airQualityIndex} />
         <Forecast nextDays={ottieniProssimiGiorni(weatherData.previsioniApi)} />
-        <HourlyChart hourly={ottieniFasceOrarie(weatherData.previsioniApi)} />
         <Footer cityPhoto={weatherData.cityPhoto} />
       </div>
     </>

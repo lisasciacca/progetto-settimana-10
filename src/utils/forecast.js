@@ -83,20 +83,65 @@ export function ottieniProssimiGiorni(previsioniApi, daysCount = 4) {
     .slice(0, daysCount)
 }
 
-// Restituisce le prime numeroFasce fasce da 3 ore, per il grafico orario.
-// Ogni fascia è { dataTime, hour, temperature, icon, rainProbability }, con hour = ora della città
-export function ottieniFasceOrarie(previsioniApi, numeroFasce = 8) {
+// Costruisce le colonne del grafico delle ore: "Ora" (il meteo di adesso), le prime numeroFasce fasce da 3 ore
+// e, se cadono in mezzo, l'alba e il tramonto. Ogni colonna è
+// { tipo, dataTime, orario, icon, temperature, rainProbability }: tipo è 'ora', 'fascia', 'alba' o 'tramonto';
+// orario = il testo da mostrare sopra ('Ora' oppure l'ora della città, es. "15:00");
+// alba e tramonto non hanno temperatura (null) e quindi non hanno il punto sulla linea
+export function ottieniColonneOrarie(previsioniApi, currentWeather, numeroFasce = 8) {
   const timezoneOffset = previsioniApi.city.timezone
 
-  // Prende le prime numeroFasce fasce e per ognuna costruisce un oggetto semplice
-  return previsioniApi.list.slice(0, numeroFasce).map((fascia) => ({
-    // dataTime = il momento della fascia
+  // formatOrario = "formatta l'orario": l'ora della città come testo "HH:MM" (con lo 0 davanti se serve)
+  const formatOrario = (dataTime) => {
+    const data = getCityDate(dataTime, timezoneOffset)
+    const ore = String(data.getUTCHours()).padStart(2, '0')
+    const minuti = String(data.getUTCMinutes()).padStart(2, '0')
+    return `${ore}:${minuti}`
+  }
+
+  // colonnaOra = "colonna dell'ora": il meteo di adesso
+  const colonnaOra = {
+    tipo: 'ora',
+    dataTime: currentWeather.dt,
+    orario: 'Ora',
+    icon: currentWeather.weather[0].icon,
+    temperature: currentWeather.main.temp,
+    rainProbability: null,
+  }
+
+  // Prende le prime numeroFasce fasce e per ognuna costruisce una colonna
+  const colonneFasce = previsioniApi.list.slice(0, numeroFasce).map((fascia) => ({
+    tipo: 'fascia',
     dataTime: fascia.dt,
-    // l'ora della città
-    hour: getCityDate(fascia.dt, timezoneOffset).getUTCHours(),
-    temperature: fascia.main.temp,
+    orario: formatOrario(fascia.dt),
     icon: fascia.weather[0].icon,
+    temperature: fascia.main.temp,
     // rainProbability = probabilità di pioggia (da 0 a 1)
     rainProbability: fascia.pop ?? 0,
   }))
+
+  // ultimaFascia = "ultima fascia": dopo di lei il grafico finisce
+  const ultimoMomento = colonneFasce[colonneFasce.length - 1].dataTime
+  const SECONDI_IN_UN_GIORNO = 86400
+  const { sunrise, sunset } = currentWeather.sys
+
+  // L'API dà alba e tramonto solo di oggi: aggiungiamo anche quelli di domani (+ un giorno)
+  // e teniamo solo quelli che cadono tra adesso e la fine del grafico
+  const colonneSole = [
+    { tipo: 'alba', dataTime: sunrise },
+    { tipo: 'tramonto', dataTime: sunset },
+    { tipo: 'alba', dataTime: sunrise + SECONDI_IN_UN_GIORNO },
+    { tipo: 'tramonto', dataTime: sunset + SECONDI_IN_UN_GIORNO },
+  ]
+    .filter((evento) => evento.dataTime > currentWeather.dt && evento.dataTime <= ultimoMomento)
+    .map((evento) => ({
+      ...evento,
+      orario: formatOrario(evento.dataTime),
+      icon: null,
+      temperature: null,
+      rainProbability: null,
+    }))
+
+  // Mette tutto in ordine di tempo: "Ora" per prima, poi fasce, alba e tramonto al loro posto
+  return [colonnaOra, ...colonneFasce, ...colonneSole].sort((a, b) => a.dataTime - b.dataTime)
 }

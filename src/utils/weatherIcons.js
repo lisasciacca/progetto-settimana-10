@@ -14,6 +14,8 @@ import temporaleNotte from '../assets/icons/thunderstorms-night.svg'
 import neve from '../assets/icons/snow.svg'
 import nebbiaGiorno from '../assets/icons/fog-day.svg'
 import nebbiaNotte from '../assets/icons/fog-night.svg'
+import albaIcona from '../assets/icons/sunrise.svg'
+import tramontoIcona from '../assets/icons/sunset.svg'
 
 // ICONE_PER_CODICE = "icone per codice": a ogni codice di OpenWeatherMap (es. "01d" = sereno di giorno, "10n" = pioggia di notte)
 // associa l'immagine giusta. La "d" finale = giorno, la "n" = notte
@@ -43,3 +45,7 @@ const ICONE_PER_CODICE = {
 export function ottieniIconaMeteo(codiceIcona) {
   return ICONE_PER_CODICE[codiceIcona] ?? nuvoloso
 }
+
+// Le icone dell'alba e del tramonto, per il grafico delle ore
+export const iconaAlba = albaIcona
+export const iconaTramonto = tramontoIcona

@@ -1,0 +1,45 @@
+/* Grafico delle ore: testo scuro anche di notte, perché il pannello è bianco */
+.orario {
+  color: oklch(0.32 0.04 250);
+}
+
+/* La fascia si scorre con le frecce o con il dito: la barra di scorrimento si nasconde */
+.orario-scorrevole {
+  scrollbar-width: none;
+}
+
+.orario-scorrevole::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ora in alto: altezza fissa, così tutte le colonne restano allineate */
+.orario-ora {
+  height: 22px;
+  line-height: 22px;
+}
+
+/* Sotto l'icona: pioggia (azzurro) oppure Alba / Tramonto; altezza fissa come sopra */
+.orario-dettaglio {
+  height: 18px;
+  line-height: 18px;
+  font-size: 0.75rem;
+  color: oklch(0.55 0.12 240);
+}
+
+/* Frecce tonde sopra la fascia, a metà altezza della linea */
+.orario-freccia {
+  top: 6.5rem;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 1px solid oklch(0.32 0.04 250 / 0.25);
+  color: oklch(0.32 0.04 250);
+}
+
+.orario-freccia--indietro {
+  left: 0.5rem;
+}
+
+.orario-freccia--avanti {
+  right: 0.5rem;
+}
